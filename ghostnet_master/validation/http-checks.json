@@ -1,0 +1,23 @@
+{
+  "base_url": "http://192.168.4.1",
+  "status": {
+    "name": "GhostNet",
+    "stub_mode": true,
+    "busy": false,
+    "ap_bssid": "44:7B:30:85:25:B9",
+    "uptime_ms": 61852
+  },
+  "stub_records": {
+    "SCANAP": 4,
+    "SCANSTA": 3
+  },
+  "checks": [
+    "HTTP root 200",
+    "exact SCANAP contract",
+    "exact SCANSTA contract",
+    "idle STOP",
+    "STOP during AP",
+    "STOP during STA",
+    "scan recovery after STOP"
+  ]
+}

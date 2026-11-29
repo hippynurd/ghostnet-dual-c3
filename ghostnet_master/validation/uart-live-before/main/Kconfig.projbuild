@@ -1,0 +1,15 @@
+menu "GhostNet master"
+    config GHOSTNET_STUB_MODE
+        bool "Use the solo radio stub (STUB_MODE)"
+        default y
+        help
+            Keep enabled until a radio with the matching GPIO UART transport is attached.
+    config GHOSTNET_RADIO_TX_GPIO
+        int "UART1 TX GPIO"
+        range 0 10
+        default 4
+    config GHOSTNET_RADIO_RX_GPIO
+        int "UART1 RX GPIO"
+        range 0 10
+        default 5
+endmenu

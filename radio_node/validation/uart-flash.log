@@ -1,0 +1,74 @@
+esptool --chip esp32c3 --port /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_84:C7:BB:FC:64:98-if00 --baud 460800 --before default-reset --after hard-reset write-flash --flash_mode dio --flash_freq 80m --flash_size 4MB 0x0 bootloader/bootloader.bin 0x10000 radio_node.bin 0x8000 partition_table/partition-table.bin
+WARNING: Deprecated: Option '--flash_mode' is deprecated. Use '--flash-mode' instead.
+WARNING: Deprecated: Option '--flash_freq' is deprecated. Use '--flash-freq' instead.
+WARNING: Deprecated: Option '--flash_size' is deprecated. Use '--flash-size' instead.
+esptool v5.6.0
+Serial port /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_84:C7:BB:FC:64:98-if00:
+Connecting...
+Connected to ESP32-C3 on /dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_84:C7:BB:FC:64:98-if00:
+Chip type:          ESP32-C3 (QFN32) (revision v0.4)
+Features:           Wi-Fi, BT 5 (LE), Single Core, 160MHz, Embedded Flash 4MB (XMC)
+Crystal frequency:  40MHz
+USB mode:           USB-Serial/JTAG
+MAC:                84:c7:bb:fc:64:98
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+
+Writing 'bootloader/bootloader.bin' at 0x00000000...
+SHA digest in image updated.
+Flash will be erased from 0x00000000 to 0x00003fff...
+Compressed 12688 bytes to 9169...
+Writing at 0x00003190 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 8.95kB/8.95kB [0s] 
+Wrote 12688 bytes (9169 compressed) at 0x00000000 in 0.1 seconds (905.6 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Writing 'radio_node.bin' at 0x00010000...
+Flash will be erased from 0x00010000 to 0x000b8fff...
+Compressed 690256 bytes to 440425...
+Writing at 0x0001b25c ━                                3.7% 16.00kB/430.10kB [0s] 
+Writing at 0x00020265 ━━                               7.4% 32.00kB/430.10kB [0s] 
+Writing at 0x00026952 ━━━                             11.2% 48.00kB/430.10kB [0s] 
+Writing at 0x0002dc41 ━━━━                            14.9% 64.00kB/430.10kB [0s] 
+Writing at 0x00033cbc ━━━━━╸                          18.6% 80.00kB/430.10kB [0s] 
+Writing at 0x0003a340 ━━━━━━╸                         22.3% 96.00kB/430.10kB [1s] 
+Writing at 0x00040130 ━━━━━━━╸                        26.0% 112.00kB/430.10kB [1s] 
+Writing at 0x00045ae6 ━━━━━━━━╸                       29.8% 128.00kB/430.10kB [1s] 
+Writing at 0x0004b60d ━━━━━━━━━━                      33.5% 144.00kB/430.10kB [1s] 
+Writing at 0x00051cc1 ━━━━━━━━━━━                     37.2% 160.00kB/430.10kB [1s] 
+Writing at 0x000577b9 ━━━━━━━━━━━━                    40.9% 176.00kB/430.10kB [1s] 
+Writing at 0x0005d9be ━━━━━━━━━━━━━                   44.6% 192.00kB/430.10kB [1s] 
+Writing at 0x00063a6a ━━━━━━━━━━━━━━╸                 48.4% 208.00kB/430.10kB [1s] 
+Writing at 0x00069de8 ━━━━━━━━━━━━━━━╸                52.1% 224.00kB/430.10kB [1s] 
+Writing at 0x0007005e ━━━━━━━━━━━━━━━━╸               55.8% 240.00kB/430.10kB [1s] 
+Writing at 0x000760e7 ━━━━━━━━━━━━━━━━━╸              59.5% 256.00kB/430.10kB [1s] 
+Writing at 0x0007bf74 ━━━━━━━━━━━━━━━━━━╸             63.2% 272.00kB/430.10kB [2s] 
+Writing at 0x000821fe ━━━━━━━━━━━━━━━━━━━━            67.0% 288.00kB/430.10kB [2s] 
+Writing at 0x000880ff ━━━━━━━━━━━━━━━━━━━━━           70.7% 304.00kB/430.10kB [2s] 
+Writing at 0x0008d95f ━━━━━━━━━━━━━━━━━━━━━━          74.4% 320.00kB/430.10kB [2s] 
+Writing at 0x0009321e ━━━━━━━━━━━━━━━━━━━━━━━         78.1% 336.00kB/430.10kB [2s] 
+Writing at 0x00098fb8 ━━━━━━━━━━━━━━━━━━━━━━━━╸       81.8% 352.00kB/430.10kB [2s] 
+Writing at 0x0009ef7d ━━━━━━━━━━━━━━━━━━━━━━━━━╸      85.6% 368.00kB/430.10kB [2s] 
+Writing at 0x000a6b16 ━━━━━━━━━━━━━━━━━━━━━━━━━━╸     89.3% 384.00kB/430.10kB [2s] 
+Writing at 0x000acf32 ━━━━━━━━━━━━━━━━━━━━━━━━━━━╸    93.0% 400.00kB/430.10kB [2s] 
+Writing at 0x000b3532 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   96.7% 416.00kB/430.10kB [2s] 
+Writing at 0x000b8850 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 430.10kB/430.10kB [2s] 
+Wrote 690256 bytes (440425 compressed) at 0x00010000 in 2.7 seconds (2022.1 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Writing 'partition_table/partition-table.bin' at 0x00008000...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Compressed 3072 bytes to 103...
+Writing at 0x00008c00 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 103B/103B [0s] 
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.0 seconds (5518.5 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...

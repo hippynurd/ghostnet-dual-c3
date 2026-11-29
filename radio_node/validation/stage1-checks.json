@@ -1,0 +1,7 @@
+{
+  "port": "/dev/ttyACM0",
+  "stage": "stage1",
+  "scanap_seconds": 2.547,
+  "ap_count": 15,
+  "stop_ap_ms": 20.4
+}

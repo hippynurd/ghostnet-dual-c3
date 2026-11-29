@@ -1,0 +1,6 @@
+{
+  "chip": "esp32c3",
+  "mac": "44:7b:30:85:25:b8",
+  "port": "/dev/ttyACM0",
+  "usb_serial": "44:7B:30:85:25:B8"
+}

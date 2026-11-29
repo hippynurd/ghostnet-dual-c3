@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101918">
+<title>GhostNet</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#101918;color:#edf4ef}
+*{box-sizing:border-box}body{margin:0}main{max-width:1050px;margin:auto;padding:clamp(24px,5vw,64px) 20px}
+.eyebrow{color:#9ab9ae;font-size:.875rem;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1.1;margin:14px 0}p{color:#b5c8bf}header{margin-bottom:30px}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}button{font:inherit;font-weight:650;min-height:48px;padding:10px 22px;border-radius:9px;border:1px solid #546b60;cursor:pointer;background:#20362b;color:#edf4ef}
+button.primary{background:#b4f28e;color:#10200d;border-color:#b4f28e}button.stop{background:transparent;border-color:#b28d73;color:#f1c9a6}button:focus-visible{outline:3px solid #d5f8b4;outline-offset:4px}button:disabled{opacity:.45;cursor:wait}
+.status{min-height:1.5em;margin:8px 0 20px}.panel{border:1px solid #344d41;border-radius:12px;overflow:hidden;background:#14221b}.panel-head{display:flex;justify-content:space-between;gap:20px;padding:18px 20px;border-bottom:1px solid #344d41}h2{font-size:1rem;margin:0}.count{color:#a9c8b6;font-size:.875rem}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:15px 20px;border-bottom:1px solid #2b3f33;white-space:nowrap}th{font-size:.875rem;font-weight:550;color:#b5c8bf}td.mono{font-family:ui-monospace,monospace;font-size:.875rem}.empty{padding:38px 20px;color:#a9bbb0;text-align:center}tbody tr:last-child td{border-bottom:0}footer{margin-top:22px;color:#94a99c;font-size:.875rem}@media(max-width:520px){.toolbar button{flex:1;padding:10px 12px}th,td{padding:12px 14px}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">Wireless workbench</div><h1>GhostNet</h1><p id="mode">Connecting to the host…</p></header>
+<div class="toolbar" aria-label="Scan controls"><button id="scan-ap" class="primary">Scan APs</button><button id="scan-sta">Scan Stations</button><button id="stop" class="stop">Stop</button></div>
+<p id="status" class="status" role="status" aria-live="polite">Ready when you are.</p>
+<section class="panel" aria-labelledby="results-title"><div class="panel-head"><h2 id="results-title">Access points</h2><span id="count" class="count">0 results</span></div><div class="scroll"><table aria-label="Scan results"><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div><div id="empty" class="empty">Tap Scan APs to discover the bench networks.</div></section>
+<footer>Local host · 192.168.4.1</footer>
+</main>
+<script>
+'use strict';
+const MAC='[0-9A-Fa-f]{2}(?::[0-9A-Fa-f]{2}){5}';
+const AP=new RegExp('^AP (\\d+) ('+MAC+') (-?\\d+) (\\d+) (.*)$');
+const STA=new RegExp('^STA ('+MAC+') ('+MAC+')$');
+const elements=Object.fromEntries(['mode','status','results-title','count','table-head','table-body','empty','scan-ap','scan-sta','stop'].map(id=>[id,document.getElementById(id)]));
+let activeController=null, generation=0;
+function parseResponse(text,kind){
+  if(!text.endsWith('\n'))throw new Error('Incomplete radio response: missing line ending.');
+  const lines=text.slice(0,-1).split('\n').map(line=>line.endsWith('\r')?line.slice(0,-1):line);
+  if(lines.pop()!=='DONE')throw new Error('Incomplete radio response: missing DONE.');
+  const rows=[];
+  for(const line of lines){
+    if(line.startsWith('ERR '))throw new Error('Radio error: '+line.slice(4));
+    if(kind==='ap'){
+      const m=AP.exec(line);
+      if(!m||Number(m[1])!==rows.length||Number(m[3]) < -127||Number(m[3])>0||Number(m[4])<1||Number(m[4])>196)throw new Error('Invalid AP response.');
+      rows.push({index:Number(m[1]),bssid:m[2],rssi:Number(m[3]),channel:Number(m[4]),ssid:m[5]});
+    }else{
+      const m=STA.exec(line);if(!m)throw new Error('Invalid station response.');
+      rows.push({station:m[1],bssid:m[2]});
+    }
+  }
+  return rows;
+}
+function renderResult(kind,rows){
+  const titles=kind==='ap'?['#','SSID','BSSID','Signal','Channel']:['Station MAC','AP BSSID'];
+  elements['results-title'].textContent=kind==='ap'?'Access points':'Stations';
+  elements['table-head'].replaceChildren();elements['table-body'].replaceChildren();
+  const head=document.createElement('tr');
+  for(const title of titles){const cell=document.createElement('th');cell.scope='col';cell.textContent=title;head.append(cell);}elements['table-head'].append(head);
+  for(const row of rows){
+    const tr=document.createElement('tr');
+    const values=kind==='ap'?[row.index,row.ssid===''?'(hidden)':row.ssid,row.bssid,row.rssi+' dBm',row.channel]:[row.station,row.bssid];
+    values.forEach((value,index)=>{const td=document.createElement('td');td.textContent=String(value);if(kind==='sta'||index===2)td.className='mono';tr.append(td);});
+    elements['table-body'].append(tr);
+  }
+  elements.count.textContent=rows.length+' result'+(rows.length===1?'':'s');
+  elements.empty.hidden=rows.length>0;
+  elements.empty.textContent='No '+(kind==='ap'?'access points':'stations')+' returned.';
+}
+function busy(value){elements['scan-ap'].disabled=value;elements['scan-sta'].disabled=value;}
+async function runScan(kind){
+  const requestGeneration=++generation;
+  if(activeController)activeController.abort();
+  activeController=new AbortController();busy(true);elements.status.textContent='Scanning '+(kind==='ap'?'access points':'stations')+'…';
+  try{
+    const response=await fetch('/api/scan/'+kind,{method:'POST',cache:'no-store',signal:activeController.signal});
+    const text=await response.text();if(!response.ok)throw new Error(text.trim()||'Request failed.');
+    if(requestGeneration!==generation)return;
+    const rows=parseResponse(text,kind);renderResult(kind,rows);elements.status.textContent='Scan complete. '+rows.length+' result'+(rows.length===1?'':'s')+'.';
+  }catch(error){if(requestGeneration===generation&&error.name!=='AbortError')elements.status.textContent=error.message;}
+  finally{if(requestGeneration===generation){busy(false);activeController=null;}}
+}
+async function stopScan(){
+  ++generation;if(activeController)activeController.abort();activeController=null;busy(true);elements.stop.disabled=true;elements.status.textContent='Stopping…';
+  try{const response=await fetch('/api/stop',{method:'POST',cache:'no-store'});const text=await response.text();if(!response.ok)throw new Error(text.trim());parseResponse(text,'ap');elements.status.textContent='Stopped.';}
+  catch(error){elements.status.textContent=error.message;}
+  finally{busy(false);elements.stop.disabled=false;}
+}
+elements['scan-ap'].addEventListener('click',()=>runScan('ap'));
+elements['scan-sta'].addEventListener('click',()=>runScan('sta'));
+elements.stop.addEventListener('click',stopScan);
+fetch('/api/status',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(status=>{elements.mode.textContent=status.stub_mode?'Bench mode · sample radio results':'Radio mode · UART1 link';}).catch(()=>{elements.mode.textContent='Host status unavailable. Rejoin GhostNet and reload.';});
+renderResult('ap',[]);elements.empty.textContent='Tap Scan APs to discover the bench networks.';
+window.GhostNet={parseResponse,renderResult,runScan,stopScan};
+</script>
+</body></html>

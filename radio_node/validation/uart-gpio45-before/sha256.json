@@ -1,0 +1,8 @@
+{
+  "main/radio_node.c": "1b34266238745fbb4c31494271123378208a333b9cd6635a33a3cdd9f2feb2d1",
+  "README.md": "cc820d8bd8a6659c267cd78df0d77fa4fcb2558a65afccefaf44f2b8b37bbfcd",
+  "tests/serial_check.py": "ab9e708b3b5608b02f1936a84a37ec8bc03ba90ac1ce3a48efc6773629df9e1e",
+  "sdkconfig": "2ea325e68c18c5958f5184f867b81a0836232760be01974a1c1de177e9316f73",
+  "sdkconfig.defaults": "b6643e34f8d7352ce7cc74031a14f2fad16a037f269d2186ecefd58bde3409ce",
+  "build/radio_node.bin": "27cf030a5fef61198b392fbf0db8bdcc397ed7d957f6909250070c4fadff3ed2"
+}

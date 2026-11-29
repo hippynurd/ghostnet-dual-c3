@@ -1,0 +1,25 @@
+{
+  "previous_uuid": "0abb3907-cda1-44d9-86e3-6187a8eb3351",
+  "temporary_profile": "GhostNet-reconnect-1795495661",
+  "interface": "wlp3s0",
+  "tx_power_dbm": 15,
+  "reconnections": [
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 140645
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 148323
+    }
+  ],
+  "passed": true,
+  "restored": true,
+  "temporary_profile_deleted": true
+}

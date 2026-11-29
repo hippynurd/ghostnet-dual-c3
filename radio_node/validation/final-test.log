@@ -1,0 +1,45 @@
+{
+  "port": "/dev/ttyACM0",
+  "stage": "final",
+  "scanap_seconds": 2.563,
+  "ap_count": 18,
+  "stop_ap_ms": 20.2,
+  "station_pairs": 5,
+  "scansta_seconds": 6.072,
+  "stop_sta_ms": 20.5,
+  "repeat_stop_ap_ms": [
+    20.3,
+    20.4,
+    20.4
+  ],
+  "repeat_stop_sta_ms": [
+    20.5,
+    20.5,
+    20.5
+  ],
+  "final_ap_count": 15
+}
+Actual SCANAP response:
+AP 0 C0:3F:0E:DD:28:10 -41 1 dd-wrt
+AP 1 38:88:71:5A:09:96 -57 11 Verizon_7T6HCW
+AP 2 2A:05:01:0A:D4:78 -67 6 
+AP 3 10:05:01:0A:D4:78 -68 6 myhome
+AP 4 26:05:01:0A:D4:78 -68 6 
+AP 5 CC:F4:11:7D:11:EF -85 11 Herzkhoffs
+AP 6 C6:4F:D5:82:F7:8E -86 11 
+AP 7 C6:D4:54:8E:09:4C -88 11 Homebase1
+AP 8 C6:4F:D5:82:F7:89 -88 11 HOME-6160-2.4
+AP 9 C6:4F:D5:82:F7:8F -88 11 
+AP 10 B6:D4:54:8E:09:4C -89 11 
+AP 11 F6:D4:54:8E:09:4C -89 11 
+AP 12 9E:00:2D:5A:DF:58 -90 11 
+AP 13 E8:FC:AF:BF:30:BC -92 11 ngHub_319451N900687
+AP 14 2C:30:33:47:03:CF -93 11 HOME-A848_2GEXT_2GEXT
+DONE
+Actual SCANSTA response:
+STA 2C:6F:C9:1B:1E:05 20:E5:2A:0C:FD:59
+STA 02:0F:B5:EE:26:22 48:F8:B3:A0:57:74
+STA 80:19:34:75:B7:F5 20:E5:2A:0C:FD:59
+STA 72:21:8F:85:0F:45 48:F8:B3:A0:57:74
+STA 02:0F:B5:1B:1E:05 48:F8:B3:A0:57:74
+DONE

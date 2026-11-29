@@ -1,0 +1,58 @@
+{
+  "verified_utc": "2026-11-29T01:53:34.052430+00:00",
+  "state": "built and flashed; STUB_MODE=0 verified in compiler flags, generated config and device boot",
+  "expected_master_mac": "44:7B:30:85:25:B8",
+  "confirmed_master_mac": "44:7B:30:85:25:B8",
+  "port": "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_44:7B:30:85:25:B8-if00",
+  "stub_mode": 0,
+  "stub_defaults_enabled": false,
+  "radio_uart": {
+    "controller": 1,
+    "tx_gpio": 4,
+    "rx_gpio": 5,
+    "baud": 115200,
+    "format": "8N1",
+    "flow_control": "none"
+  },
+  "application_bytes": 831760,
+  "checks": {
+    "idf_build": "passed",
+    "compile_flags": "-DSTUB_MODE=0 in all three master C files",
+    "flash_image_hashes": "3/3 verified",
+    "boot_mode": "STUB_MODE=0",
+    "uart_init": "passed",
+    "ap_and_http_startup": "passed"
+  },
+  "build_warnings": [
+    "Existing stub-only http_selftest function is unused with STUB_MODE=0."
+  ],
+  "radio_node_changed": false,
+  "physical_radio_link_tested": false,
+  "evidence": [
+    "validation/uart-live-boot.log",
+    "validation/uart-live-build.log",
+    "validation/uart-live-chip-id.log",
+    "validation/uart-live-config.log",
+    "validation/uart-live-flash.log"
+  ],
+  "sha256": {
+    "sdkconfig": "3509ac8dd40d6b58b8768a76adc36d9e579edebf5100452c27a6613b1d41a925",
+    "sdkconfig.defaults": "fc2b9ffb1d4d28d073757e63db9559190bb45b4df71685c5592d94f8b2431902",
+    "main/Kconfig.projbuild": "b8463a1a9834e1d4a02ec0c47c772137284bc5b8c329a812a58eab73df308672",
+    "main/CMakeLists.txt": "56f9dd511e2296c698d543ab1e710454dbb8df37f697043bd9697fb78868ea58",
+    "main/master_main.c": "b16b8a2f9f4dc2fdbf977c8a9b08f4aaaf2fe4798e0e994af95627d80e060a93",
+    "main/radio_transport.c": "2c87486de4738e5f99b840a48e5deeadaf647b138f9fec927e00acb6abfff836",
+    "main/protocol.c": "6a7d61a515a249e3967d14dfff460b2d6e62a10d500a20116d8db32a35e7d1db",
+    "main/index.html": "26d39ade94606f2f8a64dfa9cc670315a0971e5f0160571752948cc027d52cfc",
+    "README.md": "4ea31a61918f3d26b1825ea32b588675abfe11aeb4c50ebd846bf7cffe5e0ea3",
+    "build/ghostnet_master.bin": "58c5cb569bea290292089bcbaa47b56c19b41fbccefe3a9d82b4dad35c3345e3",
+    "build/bootloader/bootloader.bin": "1c376e7292ef7178cd205d5c5ebc8380b568a15a9cba7582468e80fd6c828afc",
+    "build/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+    "build/config/sdkconfig.json": "cd6e38eaccbeb54d8ba11153d237bf6f6320868836f962485f0e0dce736f6937",
+    "validation/uart-live-boot.log": "607899fb802a330189b54066795ff480513372798eaea98907a732ae2d293d5d",
+    "validation/uart-live-build.log": "4a1d46de53655b382f0139a71a269827c2f354b563686020135ef5722eb5b91d",
+    "validation/uart-live-chip-id.log": "f067219d2ea4a836ac9a0af779d79f292d5431150ce750e99f20bc144ddd4aa7",
+    "validation/uart-live-config.log": "9c8792421c9c296bc52f77de7cb8707fc6b8523efef22d6592a5775a19b8558f",
+    "validation/uart-live-flash.log": "4e7f5ee51a60154dc1d86736209283282a330647ac86a816581588f0354d0f3c"
+  }
+}

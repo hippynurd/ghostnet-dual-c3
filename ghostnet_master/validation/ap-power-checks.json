@@ -1,0 +1,130 @@
+{
+  "previous_uuid": "0abb3907-cda1-44d9-86e3-6187a8eb3351",
+  "temporary_profile": "GhostNet-power-test-1795495580",
+  "interface": "wlp3s0",
+  "tx_power_dbm": 15,
+  "samples": [
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 61896
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 63906
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 65915
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 67926
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 69941
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 71959
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 73973
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 75987
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 77997
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 80009
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 82019
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 84032
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 86042
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 88060
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 90073
+    },
+    {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 92084
+    }
+  ],
+  "initial_status": {
+    "name": "GhostNet",
+    "stub_mode": true,
+    "busy": false,
+    "ap_bssid": "44:7B:30:85:25:B9",
+    "uptime_ms": 59475
+  },
+  "sustained_seconds": 30.2,
+  "restored": true,
+  "temporary_profile_deleted": true
+}

@@ -1,0 +1,59 @@
+{
+  "url": "http://192.168.4.1/",
+  "viewport": "390x844",
+  "access_points": {
+    "status": "Scan complete. 4 results.",
+    "title": "Access points",
+    "rows": [
+      [
+        "0",
+        "Workshop WiFi",
+        "02:11:22:33:44:50",
+        "-38 dBm",
+        "1"
+      ],
+      [
+        "1",
+        "Bench Guest",
+        "02:11:22:33:44:60",
+        "-61 dBm",
+        "6"
+      ],
+      [
+        "2",
+        "(hidden)",
+        "02:11:22:33:44:70",
+        "-76 dBm",
+        "11"
+      ],
+      [
+        "3",
+        "Lab \\xE2\\x98\\x95",
+        "02:11:22:33:44:80",
+        "-67 dBm",
+        "6"
+      ]
+    ],
+    "overflow": false
+  },
+  "stations": {
+    "status": "Scan complete. 3 results.",
+    "title": "Stations",
+    "rows": [
+      [
+        "02:AA:BB:CC:DD:01",
+        "02:11:22:33:44:50"
+      ],
+      [
+        "02:AA:BB:CC:DD:02",
+        "02:11:22:33:44:60"
+      ],
+      [
+        "02:AA:BB:CC:DD:01",
+        "02:11:22:33:44:60"
+      ]
+    ],
+    "overflow": false
+  },
+  "stop_status": "Stopped."
+}

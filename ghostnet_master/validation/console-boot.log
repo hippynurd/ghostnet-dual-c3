@@ -1,0 +1,115 @@
+[0;32mI (159) esp_image: segment 3: paddr=000dbd40 vaddr=3fc933ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xf (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40384576
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x1738
+load:0x403cc710,len:0xb08
+load:0x403ce710,len:0x2e90
+entry 0x403cc71a
+[0;32mI (24) boot: ESP-IDF v5.3.1 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 23 2026 20:20:23[0m
+[0;32mI (25) boot: chip revision: v0.4[0m
+[0;32mI (25) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (25) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (25) boot: Partition Table:[0m
+[0;32mI (25) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (26) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (27) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c0a0020 size=2d810h (186384) map[0m
+[0;32mI (56) esp_image: segment 1: paddr=0003d838 vaddr=3fc90c00 size=027e0h ( 10208) load[0m
+[0;32mI (59) esp_image: segment 2: paddr=00040020 vaddr=42000020 size=9bd18h (638232) map[0m
+[0;32mI (159) esp_image: segment 3: paddr=000dbd40 vaddr=3fc933e0 size=004b0h (  1200) load[0m
+[0;32mI (159) esp_image: segment 4: paddr=000dc1f8 vaddr=40380000 size=10b1ch ( 68380) load[0m
+[0;32mI (178) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (178) boot: Disabling RNG early entropy source...[0m
+[0;32mI (179) cpu_start: Unicore app[0m
+[0;32mI (187) cpu_start: Pro cpu start user code[0m
+[0;32mI (187) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (187) app_init: Application information:[0m
+[0;32mI (187) app_init: Project name:     ghostnet_master[0m
+[0;32mI (187) app_init: App version:      1.0.0[0m
+[0;32mI (188) app_init: Compile time:     Nov 23 2026 20:20:18[0m
+[0;32mI (188) app_init: ELF file SHA256:  f328cb28b...[0m
+[0;32mI (188) app_init: ESP-IDF:          v5.3.1[0m
+[0;32mI (188) efuse_init: Min chip rev:     v0.3[0m
+[0;32mI (188) efuse_init: Max chip rev:     v1.99 [0m
+[0;32mI (188) efuse_init: Chip rev:         v0.4[0m
+[0;32mI (189) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (189) heap_init: At 3FCA80C0 len 00017F40 (95 KiB): RAM[0m
+[0;32mI (189) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM[0m
+[0;32mI (189) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM[0m
+[0;32mI (189) heap_init: At 50000200 len 00001DE8 (7 KiB): RTCRAM[0m
+[0;32mI (190) spi_flash: detected chip: generic[0m
+[0;32mI (190) spi_flash: flash io: dio[0m
+[0;32mI (191) sleep: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (191) sleep: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (192) main_task: Started on CPU0[0m
+[0;32mI (192) main_task: Calling app_main()[0m
+[0;32mI (192) ghostnet: GhostNet master starting; STUB_MODE=1; target=ESP32-C3[0m
+[0;32mI (192) radio_link: STUB_MODE=1; radio UART is not initialized[0m
+[0;32mI (192) pp: pp rom version: 9387209[0m
+[0;32mI (192) net80211: net80211 rom version: 9387209[0m
+I (202) wifi:wifi driver task: 3fcb2e1c, prio:23, stack:6656, core=0
+I (202) wifi:wifi firmware version: ccaebfa
+I (202) wifi:wifi certification version: v7.0
+I (202) wifi:config NVS flash: disabled
+I (202) wifi:config nano formating: disabled
+I (202) wifi:Init data frame dynamic rx buffer num: 32
+I (202) wifi:Init static rx mgmt buffer num: 5
+I (202) wifi:Init management short buffer num: 32
+I (202) wifi:Init dynamic tx buffer num: 32
+I (202) wifi:Init static tx FG buffer num: 2
+I (202) wifi:Init static rx buffer size: 1600
+I (202) wifi:Init static rx buffer num: 10
+I (202) wifi:Init dynamic rx buffer num: 32
+[0;32mI (202) wifi_init: rx ba win: 6[0m
+[0;32mI (202) wifi_init: accept mbox: 6[0m
+[0;32mI (202) wifi_init: tcpip mbox: 32[0m
+[0;32mI (202) wifi_init: udp mbox: 6[0m
+[0;32mI (202) wifi_init: tcp mbox: 6[0m
+[0;32mI (202) wifi_init: tcp tx win: 5760[0m
+[0;32mI (202) wifi_init: tcp rx win: 5760[0m
+[0;32mI (202) wifi_init: tcp mss: 1440[0m
+[0;32mI (202) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (202) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (202) phy_init: phy_version 1180,01f2a49,Jun  4 2024,16:34:25[0m
+I (242) wifi:mode : softAP (44:7b:30:85:25:b9)
+I (242) wifi:Total power save buffer number: 16
+I (242) wifi:Init max length of beacon: 752/752
+I (242) wifi:Init max length of beacon: 752/752
+[0;32mI (242) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (242) ghostnet: AP GhostNet started (open); http://192.168.4.1[0m
+[0;32mI (242) ghostnet: SoftAP visible, beacon=100 TU, max TX power=60 quarter-dBm[0m
+[0;32mI (242) ghostnet: GhostNet BSSID=44:7B:30:85:25:B9[0m
+[0;32mI (242) ghostnet: HTTP server listening on port 80; STUB_MODE=1[0m
+[0;32mI (252) main_task: Returned from app_main()[0m
+I (292) wifi:new:<6,1>, old:<6,1>, ap:<6,1>, sta:<255,255>, prof:6, snd_ch_cfg:0x0
+I (292) wifi:station: 2c:6f:c9:1b:1e:05 join, AID=1, bgn, 40U
+[0;32mI (292) ghostnet: A client joined GhostNet[0m
+I (322) wifi:<ba-add>idx:2 (ifx:1, 2c:6f:c9:1b:1e:05), tid:0, ssn:1, winSize:64
+[0;32mI (1452) radio_link: command=SCANAP[0m
+[0;32mI (1832) ghostnet: SELFTEST HTTP /api/status status=200 bytes=96[0m
+[0;32mI (1852) ghostnet: SCANAP parsed: AP=4 STA=0 DONE=1 cancelled=0 error=ESP_OK[0m
+[0;32mI (1912) radio_link: command=SCANSTA[0m
+[0;32mI (1922) ghostnet: SELFTEST HTTP / status=200 bytes=35135[0m
+[0;32mI (2082) ghostnet: SELFTEST /api/scan/ap wire: A command is already running
+[0m
+[0;32mI (2082) ghostnet: SELFTEST HTTP /api/scan/ap status=409 bytes=29[0m
+[0;32mI (2232) ghostnet: SCANSTA parsed: AP=0 STA=3 DONE=1 cancelled=0 error=ESP_OK[0m
+[0;32mI (2242) radio_link: command=STOP[0m
+[0;32mI (2242) ghostnet: STOP parsed: AP=0 STA=0 DONE=1 cancelled=0 error=ESP_OK[0m
+[0;32mI (2252) radio_link: command=SCANAP[0m
+[0;32mI (2332) ghostnet: SELFTEST /api/scan/sta wire: A command is already running
+[0m
+[0;32mI (2332) ghostnet: SELFTEST HTTP /api/scan/sta status=409 bytes=29[0m
+[0;32mI (2422) ghostnet: SCANAP parsed: AP=0 STA=0 DONE=1 cancelled=1 error=ESP_OK[0m
+[0;33mW (2552) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;32mI (2582) ghostnet: SELFTEST /api/stop wire: DONE
+[0m
+[0;32mI (2582) ghostnet: SELFTEST HTTP /api/stop status=200 bytes=5[0m

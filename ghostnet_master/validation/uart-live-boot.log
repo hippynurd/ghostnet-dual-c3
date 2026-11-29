@@ -1,0 +1,96 @@
+[0;32mI (149) esp_image: segment 4: paddr=000cbd0c vaddr=40382aESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xf (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40384522
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x1738
+load:0x403cc710,len:0xb08
+load:0x403ce710,len:0x2e90
+entry 0x403cc71a
+[0;32mI (24) boot: ESP-IDF v5.3.1 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Nov 23 2026 20:20:23[0m
+[0;32mI (24) boot: chip revision: v0.4[0m
+[0;32mI (25) boot.esp32c3: SPI Speed      : 80MHz[0m
+[0;32mI (25) boot.esp32c3: SPI Mode       : DIO[0m
+[0;32mI (25) boot.esp32c3: SPI Flash Size : 4MB[0m
+[0;32mI (25) boot: Enabling RNG early entropy source...[0m
+[0;32mI (25) boot: Partition Table:[0m
+[0;32mI (25) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (26) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (26) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (26) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (27) boot: End of partition table[0m
+[0;32mI (27) esp_image: segment 0: paddr=00010020 vaddr=3c090020 size=2a8cch (174284) map[0m
+[0;32mI (54) esp_image: segment 1: paddr=0003a8f4 vaddr=3fc92000 size=02cb8h ( 11448) load[0m
+[0;32mI (57) esp_image: segment 2: paddr=0003d5b4 vaddr=40380000 size=02a64h ( 10852) load[0m
+[0;32mI (59) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=8bce4h (572644) map[0m
+[0;32mI (149) esp_image: segment 4: paddr=000cbd0c vaddr=40382a64 size=0f3d4h ( 62420) load[0m
+[0;32mI (167) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (167) boot: Disabling RNG early entropy source...[0m
+[0;32mI (168) cpu_start: Unicore app[0m
+[0;32mI (176) cpu_start: Pro cpu start user code[0m
+[0;32mI (176) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (176) app_init: Application information:[0m
+[0;32mI (176) app_init: Project name:     ghostnet_master[0m
+[0;32mI (176) app_init: App version:      1.0.0[0m
+[0;32mI (177) app_init: Compile time:     Nov 28 2026 17:51:29[0m
+[0;32mI (177) app_init: ELF file SHA256:  96329957e...[0m
+[0;32mI (177) app_init: ESP-IDF:          v5.3.1[0m
+[0;32mI (177) efuse_init: Min chip rev:     v0.3[0m
+[0;32mI (177) efuse_init: Max chip rev:     v1.99 [0m
+[0;32mI (177) efuse_init: Chip rev:         v0.4[0m
+[0;32mI (177) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (178) heap_init: At 3FCA8F30 len 000170D0 (92 KiB): RAM[0m
+[0;32mI (178) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM[0m
+[0;32mI (178) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM[0m
+[0;32mI (178) heap_init: At 50000200 len 00001DE8 (7 KiB): RTCRAM[0m
+[0;32mI (179) spi_flash: detected chip: generic[0m
+[0;32mI (179) spi_flash: flash io: dio[0m
+[0;32mI (180) sleep: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (180) sleep: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (181) main_task: Started on CPU0[0m
+[0;32mI (181) main_task: Calling app_main()[0m
+[0;32mI (181) ghostnet: GhostNet master starting; STUB_MODE=0; target=ESP32-C3[0m
+[0;32mI (181) radio_link: STUB_MODE=0; UART1 TX=4 RX=5 115200 8N1 (console separate)[0m
+[0;32mI (181) pp: pp rom version: 9387209[0m
+[0;32mI (181) net80211: net80211 rom version: 9387209[0m
+I (191) wifi:wifi driver task: 3fcb618c, prio:23, stack:6656, core=0
+I (191) wifi:wifi firmware version: ccaebfa
+I (191) wifi:wifi certification version: v7.0
+I (191) wifi:config NVS flash: disabled
+I (191) wifi:config nano formating: disabled
+I (191) wifi:Init data frame dynamic rx buffer num: 32
+I (191) wifi:Init static rx mgmt buffer num: 5
+I (191) wifi:Init management short buffer num: 32
+I (191) wifi:Init dynamic tx buffer num: 32
+I (191) wifi:Init static tx FG buffer num: 2
+I (191) wifi:Init static rx buffer size: 1600
+I (191) wifi:Init static rx buffer num: 10
+I (191) wifi:Init dynamic rx buffer num: 32
+[0;32mI (191) wifi_init: rx ba win: 6[0m
+[0;32mI (191) wifi_init: accept mbox: 6[0m
+[0;32mI (191) wifi_init: tcpip mbox: 32[0m
+[0;32mI (191) wifi_init: udp mbox: 6[0m
+[0;32mI (191) wifi_init: tcp mbox: 6[0m
+[0;32mI (191) wifi_init: tcp tx win: 5760[0m
+[0;32mI (191) wifi_init: tcp rx win: 5760[0m
+[0;32mI (191) wifi_init: tcp mss: 1440[0m
+[0;32mI (191) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (191) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (191) phy_init: phy_version 1180,01f2a49,Jun  4 2024,16:34:25[0m
+I (231) wifi:mode : softAP (44:7b:30:85:25:b9)
+I (231) wifi:Total power save buffer number: 16
+I (231) wifi:Init max length of beacon: 752/752
+I (231) wifi:Init max length of beacon: 752/752
+[0;32mI (231) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (231) ghostnet: AP GhostNet started (open); http://192.168.4.1[0m
+[0;32mI (231) ghostnet: SoftAP visible, beacon=100 TU, max TX power=60 quarter-dBm[0m
+[0;32mI (231) ghostnet: GhostNet BSSID=44:7B:30:85:25:B9[0m
+[0;32mI (231) ghostnet: HTTP server listening on port 80; STUB_MODE=0[0m
+[0;32mI (231) main_task: Returned from app_main()[0m
+I (1411) wifi:new:<6,1>, old:<6,1>, ap:<6,1>, sta:<255,255>, prof:6, snd_ch_cfg:0x0
+I (1411) wifi:station: 2c:6f:c9:1b:1e:05 join, AID=1, bgn, 40U
+[0;32mI (1411) ghostnet: A client joined GhostNet[0m
+[0;32mI (1431) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+I (1431) wifi:<ba-add>idx:2 (ifx:1, 2c:6f:c9:1b:1e:05), tid:0, ssn:1, winSize:64

@@ -1,0 +1,8 @@
+{
+  "sdkconfig": "0d1b2905facd5eb820e6840bacf045ec06fc83708fa3d213b8b4dc5f0d081154",
+  "sdkconfig.defaults": "a96b9a9615b9480fc8945c896c56e5b41f2399d5645061b2f38aa8b94935b1b2",
+  "main/Kconfig.projbuild": "d8af928d9d54a7fd1fa2e7c75c11467bee79c6ee2c3b7ef65346caba9c1d0584",
+  "main/CMakeLists.txt": "56f9dd511e2296c698d543ab1e710454dbb8df37f697043bd9697fb78868ea58",
+  "README.md": "ae66c67db53bfca2a1924361d928f789a32e60f8ebc4052d1177c3093b95fa29",
+  "build/ghostnet_master.bin": "d482f03e6840c6cec1c86b747901160cac07bdc999815a23b41c928af996065f"
+}

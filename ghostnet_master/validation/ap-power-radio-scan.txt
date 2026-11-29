@@ -1,0 +1,260 @@
+wlp3s0    Scan completed :
+          Cell 01 - Address: 48:F8:B3:A0:57:74
+                    Channel:3
+                    Frequency:2.422 GHz (Channel 3)
+                    Quality=41/70  Signal level=-69 dBm  
+                    Encryption key:on
+                    ESSID:"JamieNet"
+                    Bit Rates:1 Mb/s; 2 Mb/s; 5.5 Mb/s; 11 Mb/s; 18 Mb/s
+                              24 Mb/s; 36 Mb/s; 54 Mb/s
+                    Bit Rates:6 Mb/s; 9 Mb/s; 12 Mb/s; 48 Mb/s
+                    Mode:Master
+                    Extra:tsf=000001581d83d773
+                    Extra: Last beacon: 87ms ago
+                    IE: Unknown: 00084A616D69654E6574
+                    IE: Unknown: 010882848B962430486C
+                    IE: Unknown: 030103
+                    IE: Unknown: 2A0104
+                    IE: Unknown: 2F0104
+                    IE: IEEE 802.11i/WPA2 Version 1
+                        Group Cipher : CCMP
+                        Pairwise Ciphers (1) : CCMP
+                        Authentication Suites (1) : PSK
+                    IE: Unknown: 32040C121860
+                    IE: Unknown: 2D1A2D1917FFFFFF0000000000000000000000000000000000000000
+                    IE: Unknown: 3D1603080400000000000000000000000000000000000000
+                    IE: Unknown: 4A0E14000A002C01C800140005001900
+                    IE: Unknown: 7F080500000000000040
+                    IE: Unknown: DD880050F204104A0001101044000102103B0001031047001090689F943C267A0C582280D0EBEB106C1021000B4C696E6B737973204C4C431023000E4C696E6B73797320454136353030102400064541363530301042000230311054000800060050F20400011011000B4A616D69654E657420415010080002200C103C0001031049000600372A000120
+                    IE: Unknown: DD09001018020A001C0000
+                    IE: Unknown: DD180050F2020101800003A4000027A4000042435E0062322F00
+                    IE: Unknown: 46057200010000
+          Cell 02 - Address: 4A:F8:B3:A0:57:76
+                    Channel:3
+                    Frequency:2.422 GHz (Channel 3)
+                    Quality=43/70  Signal level=-67 dBm  
+                    Encryption key:on
+                    ESSID:"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+                    Bit Rates:1 Mb/s; 2 Mb/s; 5.5 Mb/s; 11 Mb/s; 18 Mb/s
+                              24 Mb/s; 36 Mb/s; 54 Mb/s
+                    Bit Rates:6 Mb/s; 9 Mb/s; 12 Mb/s; 48 Mb/s
+                    Mode:Master
+                    Extra:tsf=000001581d9f3af8
+                    Extra: Last beacon: 288ms ago
+                    IE: Unknown: 00200000000000000000000000000000000000000000000000000000000000000000
+                    IE: Unknown: 010882848B962430486C
+                    IE: Unknown: 030103
+                    IE: Unknown: 050400010000
+                    IE: Unknown: 2A0104
+                    IE: Unknown: 2F0104
+                    IE: Unknown: 32040C121860
+                    IE: Unknown: 2D1A2D1917FFFFFF0000000000000000000000000000000000000000
+                    IE: Unknown: 3D1603080400000000000000000000000000000000000000
+                    IE: Unknown: 4A0E14000A002C01C800140005001900
+                    IE: Unknown: 7F080500000000000040
+                    IE: Unknown: DD090010180200001C0000
+                    IE: Unknown: DD180050F2020101800003A4000027A4000042435E0062322F00
+                    IE: Unknown: 46057200010000
+          Cell 03 - Address: 20:E5:2A:0C:FD:59
+                    Channel:3
+                    Frequency:2.422 GHz (Channel 3)
+                    Quality=44/70  Signal level=-66 dBm  
+                    Encryption key:on
+                    ESSID:"JamieNet_2GEXT"
+                    Bit Rates:1 Mb/s; 2 Mb/s; 5.5 Mb/s; 11 Mb/s; 18 Mb/s
+                              24 Mb/s; 36 Mb/s; 54 Mb/s
+                    Bit Rates:6 Mb/s; 9 Mb/s; 12 Mb/s; 48 Mb/s
+                    Mode:Master
+                    Extra:tsf=000000066629530f
+                    Extra: Last beacon: 76ms ago
+                    IE: Unknown: 000E4A616D69654E65745F3247455854
+                    IE: Unknown: 010882840B162430486C
+                    IE: Unknown: 030103
+                    IE: Unknown: 2A0100
+                    IE: Unknown: 2F0100
+                    IE: IEEE 802.11i/WPA2 Version 1
+                        Group Cipher : TKIP
+                        Pairwise Ciphers (2) : CCMP TKIP
+                        Authentication Suites (1) : PSK
+                    IE: Unknown: 32040C121860
+                    IE: Unknown: 2D1AFC191FFFFF000000000000000000000000000000000000000000
+                    IE: Unknown: 3D1603080400000000000000000000000000000000000000
+                    IE: Unknown: DD790050F204104A0001101044000102103B000103104700108F1ACAE5A19EA08402DCE4D6BF3699B51021000D4E4554474541522C20496E632E10230008574E32353030525010240008574E3235303052501042000230311054000800060050F204000110110008574E323530305250100800020084103C000103
+                    IE: Unknown: DD090010180207F0040000
+                    IE: WPA Version 1
+                        Group Cipher : TKIP
+                        Pairwise Ciphers (2) : CCMP TKIP
+                        Authentication Suites (1) : PSK
+                    IE: Unknown: DD180050F2020101800003A4000027A4000042435E0062322F00
+          Cell 04 - Address: E8:FC:AF:BF:30:BC
+                    Channel:11
+                    Frequency:2.462 GHz (Channel 11)
+                    Quality=53/70  Signal level=-57 dBm  
+                    Encryption key:on
+                    ESSID:"ngHub_319451N900687"
+                    Bit Rates:1 Mb/s; 2 Mb/s; 5.5 Mb/s; 11 Mb/s; 6 Mb/s
+                              9 Mb/s; 12 Mb/s; 18 Mb/s
+                    Bit Rates:24 Mb/s; 36 Mb/s; 48 Mb/s; 54 Mb/s
+                    Mode:Master
+                    Extra:tsf=00002436cc04820d
+                    Extra: Last beacon: 87ms ago
+                    IE: Unknown: 00136E674875625F3331393435314E393030363837
+                    IE: Unknown: 010882848B960C121824
+                    IE: Unknown: 03010B
+                    IE: Unknown: 0706555320010B1E
+                    IE: Unknown: 2A0100
+                    IE: Unknown: 32043048606C
+                    IE: Unknown: 2D1AAD0103FFFF0000000000000000000080000000000406E6E70D00
+                    IE: Unknown: 331AAD0103FFFF0000000000000000000080000000000406E6E70D00
+                    IE: Unknown: 3D160B000100000000000000000000000000000000000000
+                    IE: Unknown: 34160B000100000000000000000000000000000000000000
+                    IE: Unknown: DD180050F2020101830003A4000027A4000042435E0062322F00
+                    IE: Unknown: DD0900037F01010000FF7F
+                    IE: IEEE 802.11i/WPA2 Version 1
+                        Group Cipher : CCMP
+                        Pairwise Ciphers (1) : CCMP
+                        Authentication Suites (1) : PSK
+                    IE: Unknown: DD9D0050F204104A0001101044000102103B00010310470010AF4B39432373547C9245707209D146041021000D4E6574676561722C20496E632E1023000D50475A4E47312D3141444E41531024000D50475A4E47312D3141444E41531042000D3331393435314E3930303638371054000800060050F20400011011000D50475A4E47312D3141444E4153100800020100103C0001011049000600372A000120
+          Cell 05 - Address: C0:3F:0E:DD:28:10
+                    Channel:1
+                    Frequency:2.412 GHz (Channel 1)
+                    Quality=70/70  Signal level=-30 dBm  
+                    Encryption key:on
+                    ESSID:"dd-wrt"
+                    Bit Rates:1 Mb/s; 2 Mb/s; 5.5 Mb/s; 11 Mb/s; 18 Mb/s
+                              24 Mb/s; 36 Mb/s; 54 Mb/s
+                    Bit Rates:6 Mb/s; 9 Mb/s; 12 Mb/s; 48 Mb/s
+                    Mode:Master
+                    Extra:tsf=0000008a470a9924
+                    Extra: Last beacon: 87ms ago
+                    IE: Unknown: 000664642D777274
+                    IE: Unknown: 010882848B962430486C
+                    IE: Unknown: 030101
+                    IE: Unknown: 2A0100
+                    IE: Unknown: 2F0100
+                    IE: IEEE 802.11i/WPA2 Version 1
+                        Group Cipher : CCMP
+                        Pairwise Ciphers (1) : CCMP
+                        Authentication Suites (1) : PSK
+                    IE: Unknown: 32040C121860
+                    IE: Unknown: 2D1AFC181BFFFF000000000000000000000000000000000000000000
+                    IE: Unknown: 3D1601080400000000000000000000000000000000000000
+                    IE: Unknown: DD090010180201F02C0000
+                    IE: Unknown: DD180050F2020101800003A4000027A4000042435E0062322F00
+          Cell 06 - Address: 26:05:01:0A:D4:78
+                    Channel:6
+                    Frequency:2.437 GHz (Channel 6)
+                    Quality=42/70  Signal level=-68 dBm  
+                    Encryption key:on
+                    ESSID:""
+                    Bit Rates:1 Mb/s; 2 Mb/s; 5.5 Mb/s; 11 Mb/s; 6 Mb/s
+                              9 Mb/s; 12 Mb/s; 18 Mb/s
+                    Bit Rates:24 Mb/s; 36 Mb/s; 48 Mb/s; 54 Mb/s
+                    Mode:Master
+                    Extra:tsf=00000128de1d3180
+                    Extra: Last beacon: 1462ms ago
+                    IE: Unknown: 0000
+                    IE: Unknown: 010882848B968C129824
+                    IE: Unknown: 030106
+                    IE: Unknown: 050400010000
+                    IE: Unknown: 0706555320010B1E
+                    IE: Unknown: 2A0100
+                    IE: Unknown: 3204B048606C
+                    IE: Unknown: 2D1AAD011BFFFFFF00000000000000000001000000000406E6470D00
+                    IE: Unknown: 3D1606080400000000000000000000000000000000000000
+                    IE: Unknown: 7F080000000200000040
+                    IE: Unknown: DD180050F2020101800003A4000027A4000042435E0062322F00
+                    IE: Unknown: DD0900037F01010000FF7F
+                    IE: WPA Version 1
+                        Group Cipher : TKIP
+                        Pairwise Ciphers (2) : CCMP TKIP
+                        Authentication Suites (1) : 802.1x
+                    IE: IEEE 802.11i/WPA2 Version 1
+                        Group Cipher : TKIP
+                        Pairwise Ciphers (2) : CCMP TKIP
+                        Authentication Suites (1) : 802.1x
+          Cell 07 - Address: 44:7B:30:85:25:B9
+                    Channel:6
+                    Frequency:2.437 GHz (Channel 6)
+                    Quality=57/70  Signal level=-53 dBm  
+                    Encryption key:off
+                    ESSID:"GhostNet"
+                    Bit Rates:5.5 Mb/s; 11 Mb/s; 1 Mb/s; 2 Mb/s; 6 Mb/s
+                              12 Mb/s; 24 Mb/s; 48 Mb/s
+                    Bit Rates:54 Mb/s; 9 Mb/s; 18 Mb/s; 36 Mb/s
+                    Mode:Master
+                    Extra:tsf=0000000000db40b1
+                    Extra: Last beacon: 87ms ago
+                    IE: Unknown: 000847686F73744E6574
+                    IE: Unknown: 01088B9682840C183060
+                    IE: Unknown: 32046C122448
+                    IE: Unknown: 030106
+                    IE: Unknown: 2D1A6E1100FF00000000000000000000000100000000000000000000
+                    IE: Unknown: 3D1606050000000000000000000000000000000000000000
+                    IE: Unknown: DD180050F2020101040003A4000027A4000042435E0062322F00
+          Cell 08 - Address: 10:05:01:0A:D4:78
+                    Channel:6
+                    Frequency:2.437 GHz (Channel 6)
+                    Quality=42/70  Signal level=-68 dBm  
+                    Encryption key:on
+                    ESSID:"myhome"
+                    Bit Rates:1 Mb/s; 2 Mb/s; 5.5 Mb/s; 11 Mb/s; 6 Mb/s
+                              9 Mb/s; 12 Mb/s; 18 Mb/s
+                    Bit Rates:24 Mb/s; 36 Mb/s; 48 Mb/s; 54 Mb/s
+                    Mode:Master
+                    Extra:tsf=00000128de1d6f22
+                    Extra: Last beacon: 87ms ago
+                    IE: Unknown: 00066D79686F6D65
+                    IE: Unknown: 010882848B968C129824
+                    IE: Unknown: 030106
+                    IE: Unknown: 0706555320010B1E
+                    IE: Unknown: 2A0100
+                    IE: Unknown: 3204B048606C
+                    IE: Unknown: 460571D000000C
+                    IE: Unknown: 2D1AAD011BFFFFFF00000000000000000001000000000406E6470D00
+                    IE: Unknown: 3D1606080400000000000000000000000000000000000000
+                    IE: Unknown: 7F080000070200000040
+                    IE: Unknown: DD180050F2020101800003A4000027A4000042435E0062322F00
+                    IE: Unknown: DD0900037F01010000FF7F
+                    IE: IEEE 802.11i/WPA2 Version 1
+                        Group Cipher : CCMP
+                        Pairwise Ciphers (1) : CCMP
+                        Authentication Suites (1) : PSK
+          Cell 09 - Address: 38:88:71:5A:09:96
+                    Channel:11
+                    Frequency:2.462 GHz (Channel 11)
+                    Quality=55/70  Signal level=-55 dBm  
+                    Encryption key:on
+                    ESSID:"Verizon_7T6HCW"
+                    Bit Rates:1 Mb/s; 2 Mb/s; 5.5 Mb/s; 11 Mb/s; 9 Mb/s
+                              18 Mb/s; 36 Mb/s; 54 Mb/s
+                    Bit Rates:6 Mb/s; 12 Mb/s; 24 Mb/s; 48 Mb/s
+                    Mode:Master
+                    Extra:tsf=000001c18d3eecd2
+                    Extra: Last beacon: 87ms ago
+                    IE: Unknown: 000E566572697A6F6E5F375436484357
+                    IE: Unknown: 010882848B961224486C
+                    IE: Unknown: 03010B
+                    IE: Unknown: 2A0104
+                    IE: Unknown: 32040C183060
+                    IE: IEEE 802.11i/WPA2 Version 1
+                        Group Cipher : CCMP
+                        Pairwise Ciphers (1) : CCMP
+                        Authentication Suites (1) : PSK
+                    IE: Unknown: 3B1851515354737475767778797A7B7C7D7E7F80818384858682
+                    IE: Unknown: 2D1AEF1117FFFFFFFF00000000000000000000000000000000000000
+                    IE: Unknown: 3D160B000000000000000000000000000000000000000000
+                    IE: Unknown: 4A0E14000A002C01C800140005001900
+                    IE: Unknown: 7F0B0100088000000000000000
+                    IE: Unknown: 0B05000049127A
+                    IE: Unknown: DD180050F2020101800003A4000027A4000042435E0062322F00
+                    IE: Unknown: 46050200010000
+                    IE: Unknown: 330C510102030405060708090A0B
+                    IE: Unknown: 200100
+                    IE: Unknown: 23021600
+                    IE: Unknown: 0706555320010B24
+                    IE: Unknown: DD820050F204104A0001101044000102103B00010310470010BC329E001DD811B286013888715A099410210008417263616479616E1023000C41534B2D4E434D313130304510240001361042000B41435135323230333233381054000800060050F204000110110006544954414E34100800022108103C0001031049000600372A000120
+                    IE: Unknown: DD07000C4300000000
+                    IE: Unknown: DD21000CE700000000BF0CB101C0332AFF92042AFF9204C0050000002AFFC303010202
+                    IE: Unknown: F0020000
+

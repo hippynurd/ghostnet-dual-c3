@@ -1,0 +1,441 @@
+{
+  "date_utc": "2026-11-24T16:39:18.777962+00:00",
+  "project": "GhostNet master tabbed console",
+  "source_ui": "/home/user/Downloads/ghost_site(2).html",
+  "master_mac": "44:7b:30:85:25:b8",
+  "port": "/dev/ttyACM0",
+  "stub_mode": true,
+  "radio_uart": {
+    "controller": 1,
+    "tx_gpio": 4,
+    "rx_gpio": 5,
+    "baud": 115200,
+    "initialized_in_stub_mode": false,
+    "hardware_verified": false,
+    "non_stub_compile": "passed"
+  },
+  "changed": [
+    "main/index.html",
+    "tests/test_page.js",
+    "tests/browser_check.py",
+    "tests/http_check.py",
+    "README.md"
+  ],
+  "backend_protocol_radio_unchanged": true,
+  "checks": {
+    "esp_idf_build": "passed; application 904512 bytes, 14% partition free",
+    "flash": "passed; bootloader/application/partition hashes verified",
+    "chip_identity": "master MAC verified before flash",
+    "c_protocol_sanitizers": "passed; fixtures include 15 AP / 5 STA records",
+    "node_page": "passed; AP/STA/DONE parsing, SSID spaces and safe rendering, Stop",
+    "wifi_http": {
+      "base_url": "http://192.168.4.1",
+      "status": {
+        "name": "GhostNet",
+        "stub_mode": true,
+        "busy": false,
+        "ap_bssid": "44:7B:30:85:25:B9",
+        "uptime_ms": 33494
+      },
+      "stub_records": {
+        "SCANAP": 4,
+        "SCANSTA": 3
+      },
+      "checks": [
+        "HTTP root 200",
+        "exact SCANAP contract",
+        "exact SCANSTA contract",
+        "idle STOP",
+        "STOP during AP",
+        "STOP during STA",
+        "scan recovery after STOP"
+      ]
+    },
+    "browser": {
+      "url": "http://192.168.4.1/",
+      "viewport": "390x844",
+      "tabs": [
+        "Scan",
+        "Attack",
+        "Portal",
+        "BLE",
+        "Network",
+        "Hunt",
+        "RGB",
+        "Terminal"
+      ],
+      "access_points": {
+        "status": "Scan complete. 4 results.",
+        "title": "Access points",
+        "rows": [
+          [
+            "0",
+            "Workshop WiFi",
+            "02:11:22:33:44:50",
+            "-38 dBm",
+            "1"
+          ],
+          [
+            "1",
+            "Bench Guest",
+            "02:11:22:33:44:60",
+            "-61 dBm",
+            "6"
+          ],
+          [
+            "2",
+            "(hidden)",
+            "02:11:22:33:44:70",
+            "-76 dBm",
+            "11"
+          ],
+          [
+            "3",
+            "Lab \\xE2\\x98\\x95",
+            "02:11:22:33:44:80",
+            "-67 dBm",
+            "6"
+          ]
+        ],
+        "overflow": false
+      },
+      "stations": {
+        "status": "Scan complete. 3 results.",
+        "title": "Stations",
+        "rows": [
+          [
+            "02:AA:BB:CC:DD:01",
+            "02:11:22:33:44:50"
+          ],
+          [
+            "02:AA:BB:CC:DD:02",
+            "02:11:22:33:44:60"
+          ],
+          [
+            "02:AA:BB:CC:DD:01",
+            "02:11:22:33:44:60"
+          ]
+        ],
+        "overflow": false
+      },
+      "stop_status": "Stopped.",
+      "cancellations": [
+        {
+          "kind": "ap",
+          "during": {
+            "scanDisabled": true,
+            "stopEnabled": true
+          },
+          "status": "Stopped.",
+          "recovered": true
+        },
+        {
+          "kind": "sta",
+          "during": {
+            "scanDisabled": true,
+            "stopEnabled": true
+          },
+          "status": "Stopped.",
+          "recovered": true
+        }
+      ],
+      "disabled_panels": [
+        {
+          "name": "Attack",
+          "visible": true,
+          "notice": "Attack \u00b7 Not yet supported by the radio.",
+          "controls": 8,
+          "disabled": true,
+          "dialogHidden": true,
+          "overflow": false
+        },
+        {
+          "name": "Portal",
+          "visible": true,
+          "notice": "Portal \u00b7 Not yet supported by the radio.",
+          "controls": 8,
+          "disabled": true,
+          "dialogHidden": true,
+          "overflow": false
+        },
+        {
+          "name": "BLE",
+          "visible": true,
+          "notice": "BLE \u00b7 Not yet supported by the radio.",
+          "controls": 7,
+          "disabled": true,
+          "dialogHidden": true,
+          "overflow": false
+        },
+        {
+          "name": "Network",
+          "visible": true,
+          "notice": "Network \u00b7 Not yet supported by the radio.",
+          "controls": 13,
+          "disabled": true,
+          "dialogHidden": true,
+          "overflow": false
+        },
+        {
+          "name": "Hunt",
+          "visible": true,
+          "notice": "Hunt \u00b7 Not yet supported by the radio.",
+          "controls": 4,
+          "disabled": true,
+          "dialogHidden": true,
+          "overflow": false
+        },
+        {
+          "name": "RGB",
+          "visible": true,
+          "notice": "RGB \u00b7 Not yet supported by the radio.",
+          "controls": 8,
+          "disabled": true,
+          "dialogHidden": true,
+          "overflow": false
+        },
+        {
+          "name": "Terminal",
+          "visible": true,
+          "notice": "Terminal \u00b7 Not yet supported by the radio.",
+          "controls": 2,
+          "disabled": true,
+          "dialogHidden": true,
+          "overflow": false
+        }
+      ],
+      "guards": [
+        {
+          "title": "Deauth AP",
+          "opened": true,
+          "cancelled": true,
+          "confirmed": true
+        },
+        {
+          "title": "Beacon spam",
+          "opened": true,
+          "cancelled": true,
+          "confirmed": true
+        },
+        {
+          "title": "Beacon spam",
+          "opened": true,
+          "cancelled": true,
+          "confirmed": true
+        },
+        {
+          "title": "Beacon spam",
+          "opened": true,
+          "cancelled": true,
+          "confirmed": true
+        },
+        {
+          "title": "Beacon spam",
+          "opened": true,
+          "cancelled": true,
+          "confirmed": true
+        },
+        {
+          "title": "Start Evil Portal",
+          "opened": true,
+          "cancelled": true,
+          "confirmed": true
+        },
+        {
+          "title": "Port scan",
+          "opened": true,
+          "cancelled": true,
+          "confirmed": true
+        },
+        {
+          "title": "Connect to WiFi",
+          "opened": true,
+          "cancelled": true,
+          "confirmed": true
+        },
+        {
+          "title": "DIAL cast",
+          "opened": true,
+          "cancelled": true,
+          "confirmed": true
+        },
+        {
+          "title": "Power printer",
+          "opened": true,
+          "cancelled": true,
+          "confirmed": true
+        }
+      ],
+      "layouts": [
+        {
+          "width": 320,
+          "panel": "scan",
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "panel": "attack",
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "panel": "portal",
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "panel": "ble",
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "panel": "net",
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "panel": "hunt",
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "panel": "rgb",
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "panel": "term",
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "panel": "scan",
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "panel": "attack",
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "panel": "portal",
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "panel": "ble",
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "panel": "net",
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "panel": "hunt",
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "panel": "rgb",
+          "overflow": false
+        },
+        {
+          "width": 390,
+          "panel": "term",
+          "overflow": false
+        },
+        {
+          "width": 1280,
+          "panel": "scan",
+          "overflow": false
+        },
+        {
+          "width": 1280,
+          "panel": "attack",
+          "overflow": false
+        },
+        {
+          "width": 1280,
+          "panel": "portal",
+          "overflow": false
+        },
+        {
+          "width": 1280,
+          "panel": "ble",
+          "overflow": false
+        },
+        {
+          "width": 1280,
+          "panel": "net",
+          "overflow": false
+        },
+        {
+          "width": 1280,
+          "panel": "hunt",
+          "overflow": false
+        },
+        {
+          "width": 1280,
+          "panel": "rgb",
+          "overflow": false
+        },
+        {
+          "width": 1280,
+          "panel": "term",
+          "overflow": false
+        }
+      ],
+      "requests": [
+        "http://192.168.4.1/",
+        "http://192.168.4.1/api/status",
+        "http://192.168.4.1/favicon.ico",
+        "http://192.168.4.1/api/scan/ap",
+        "http://192.168.4.1/api/scan/sta",
+        "http://192.168.4.1/api/stop",
+        "http://192.168.4.1/api/scan/ap",
+        "http://192.168.4.1/api/stop",
+        "http://192.168.4.1/api/scan/sta",
+        "http://192.168.4.1/api/stop",
+        "http://192.168.4.1/api/scan/ap"
+      ],
+      "javascript_errors": []
+    },
+    "served_html_matches_source": true
+  },
+  "verification_note": "Initial concurrent serial capture/HTTP check overlapped boot-time stub selftest and received HTTP 409. Final HTTP and browser checks ran sequentially with the monitor closed and passed.",
+  "limitations": [
+    "No radio attached; physical UART operation unverified. Existing radio firmware currently uses USB Serial/JTAG and needs GPIO UART transport adaptation."
+  ],
+  "preserved": "validation/console-before/",
+  "evidence": [
+    "validation/console-build.log",
+    "validation/console-chip-id.log",
+    "validation/console-flash.log",
+    "validation/console-boot.log",
+    "validation/console-http.log",
+    "validation/console-browser.log",
+    "validation/console/"
+  ],
+  "sha256": {
+    "main/index.html": "26d39ade94606f2f8a64dfa9cc670315a0971e5f0160571752948cc027d52cfc",
+    "main/master_main.c": "b16b8a2f9f4dc2fdbf977c8a9b08f4aaaf2fe4798e0e994af95627d80e060a93",
+    "main/protocol.c": "6a7d61a515a249e3967d14dfff460b2d6e62a10d500a20116d8db32a35e7d1db",
+    "main/protocol.h": "34b3ee46df9811ddedbda4780a8c75dfc8dfcd596c8eefd66ff684a648ec549a",
+    "main/radio_transport.c": "2c87486de4738e5f99b840a48e5deeadaf647b138f9fec927e00acb6abfff836",
+    "main/radio_transport.h": "a2a4177fa8b1416906632a9434861b833c4507d7cfc247a3db80a5fc07c24ada",
+    "main/CMakeLists.txt": "56f9dd511e2296c698d543ab1e710454dbb8df37f697043bd9697fb78868ea58",
+    "main/Kconfig.projbuild": "d8af928d9d54a7fd1fa2e7c75c11467bee79c6ee2c3b7ef65346caba9c1d0584",
+    "sdkconfig": "0d1b2905facd5eb820e6840bacf045ec06fc83708fa3d213b8b4dc5f0d081154",
+    "sdkconfig.defaults": "a96b9a9615b9480fc8945c896c56e5b41f2399d5645061b2f38aa8b94935b1b2",
+    "tests/test_page.js": "0deb34e6e62b0670a8c0fd1d98b0eda71f4ceddeefee8ce2bbadcfbc03a90a81",
+    "tests/browser_check.py": "a3a70aaf90a231f23e543428e9ba02d8bc6effc6802270ffaecf201d1325e321",
+    "tests/http_check.py": "ef6c7b6dff951ed719c23ae048d46486a698179e75baa28d010a1166fc190ace",
+    "README.md": "c947954f0bb99c4e2b90a9c6424a7fd7e1860fcb61f1218b5939c838d928a49f",
+    "build/ghostnet_master.bin": "d482f03e6840c6cec1c86b747901160cac07bdc999815a23b41c928af996065f",
+    "build/bootloader/bootloader.bin": "1c376e7292ef7178cd205d5c5ebc8380b568a15a9cba7582468e80fd6c828afc",
+    "build/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+  }
+}

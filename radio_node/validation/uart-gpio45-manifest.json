@@ -1,0 +1,86 @@
+{
+  "date_utc": "2026-11-29T01:15:05.428061+00:00",
+  "state": "flashed; GPIO4/5 assignment, internal UART loopback and full USB protocol checks passed",
+  "expected_radio_mac": "84:C7:BB:FC:64:98",
+  "radio_uart": {
+    "controller": 1,
+    "tx_gpio": 4,
+    "rx_gpio": 5,
+    "baud": 115200,
+    "format": "8N1",
+    "flow_control": "none"
+  },
+  "application_bytes": 690256,
+  "checks": {
+    "idf_build": "passed",
+    "serial_checker_syntax": "passed",
+    "sdkconfig_unchanged": true,
+    "sdkconfig_defaults_unchanged": true,
+    "mac_verified": true,
+    "flash": "passed; all three image hashes verified",
+    "internal_loopback": "passed",
+    "full_usb_protocol": "passed"
+  },
+  "master_changed": false,
+  "sha256": {
+    "main/radio_node.c": "0d9a21872901b8464accf5db7056b03bf5d7103da3c2bb73d8adc3d7739f669b",
+    "tests/serial_check.py": "7b675ae67643b4a026f3a65bbadfa4bd75779d40d386c50208464f609c5091c6",
+    "README.md": "a480258af6e4c31c4a6d77bb3ddea47f7de88567a00fafc5be38f4e9cf711d68",
+    "sdkconfig": "2ea325e68c18c5958f5184f867b81a0836232760be01974a1c1de177e9316f73",
+    "sdkconfig.defaults": "b6643e34f8d7352ce7cc74031a14f2fad16a037f269d2186ecefd58bde3409ce",
+    "build/radio_node.bin": "328f7da5162a64683401c624ffc7ef234b743a41b3055b2bbb8588f2f0549002",
+    "build/bootloader/bootloader.bin": "72054c20d2c905bd768461f2caaa2720bf2b791a98a5f0fc908f1c2b6735ea53",
+    "build/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+    "validation/uart-gpio45-build.log": "406d462f238c2856c7cc319c893f288f13480f2b7a4d4b0349ca79900bcc5bc9",
+    "validation/uart-gpio45-boot.log": "07e279e53ef37ed713af8ddba264af8041a809a8863ec81f0194b25534f38d1b",
+    "validation/uart-gpio45-chip-id.log": "5deedaccc617255ea8612b6ee48814571285ebfa4e8cad69cff8a83ba79d9491",
+    "validation/uart-gpio45-test.log": "b104a79f04a4eef0b97dd848ba276364d03b632e013702b348509fedaa26dd6f",
+    "validation/uart-gpio45-flash.log": "365432ed6da9899aad06d1fb7705cb9ddb6919b27e367b064749e87a9088f82d",
+    "validation/uart-gpio45-checks.json": "beaae6fc254a18972da7e74bb00d30dcb14775b4e843b65ae482ba9430019cea",
+    "validation/uart-gpio45-SCANAP.txt": "0babe8067b730ae3d07fdf434b1706d19facf7e85745572cb88d60ef954e5808",
+    "validation/uart-gpio45-SCANSTA.txt": "f78c897f40e6660b2dc122c74ba6c46913a11c796868f13eca525cfb087c3dae"
+  },
+  "verified_utc": "2026-11-29T01:16:55.910108+00:00",
+  "confirmed_radio_mac": "84:C7:BB:FC:64:98",
+  "port": "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_84:C7:BB:FC:64:98-if00",
+  "solo_checks": {
+    "port": "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_84:C7:BB:FC:64:98-if00",
+    "stage": "uart-gpio45",
+    "uart_boot": "UART1 ready TX=4 RX=5 baud=115200 8N1; internal loopback PASS (ESP_OK)",
+    "scanap_seconds": 2.596,
+    "ap_count": 11,
+    "stop_ap_ms": 20.4,
+    "station_pairs": 1,
+    "scansta_seconds": 6.034,
+    "stop_sta_ms": 20.5,
+    "repeat_stop_ap_ms": [
+      20.7,
+      20.6,
+      20.5
+    ],
+    "repeat_stop_sta_ms": [
+      20.3,
+      20.4,
+      20.6
+    ],
+    "final_ap_count": 8
+  },
+  "flash": {
+    "esptool": "4.14.0",
+    "baud": 460800,
+    "verified_flash_images": 3
+  },
+  "limitations": [
+    "Internal loopback exercises the UART before pad mapping; external GPIO wiring and the master/radio link were not tested."
+  ],
+  "evidence": [
+    "validation/uart-gpio45-SCANAP.txt",
+    "validation/uart-gpio45-SCANSTA.txt",
+    "validation/uart-gpio45-boot.log",
+    "validation/uart-gpio45-build.log",
+    "validation/uart-gpio45-checks.json",
+    "validation/uart-gpio45-chip-id.log",
+    "validation/uart-gpio45-flash.log",
+    "validation/uart-gpio45-test.log"
+  ]
+}

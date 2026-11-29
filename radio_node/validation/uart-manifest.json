@@ -1,0 +1,128 @@
+{
+  "date_utc": "2026-11-24T17:00:31.622571+00:00",
+  "project": "Radio C3 dual USB/UART1 protocol",
+  "state": "flashed; solo USB protocol and UART1 internal loopback verified",
+  "expected_radio_mac": "84:C7:BB:FC:64:98",
+  "radio_uart": {
+    "controller": 1,
+    "tx_gpio": 0,
+    "rx_gpio": 1,
+    "baud": 115200,
+    "data_bits": 8,
+    "parity": "none",
+    "stop_bits": 1,
+    "flow_control": "none"
+  },
+  "master_uart_confirmed": {
+    "controller": 1,
+    "tx_gpio": 4,
+    "rx_gpio": 5,
+    "baud": 115200,
+    "stub_mode": true,
+    "changed": false
+  },
+  "checks": {
+    "idf_build": "passed",
+    "command_input_asan_ubsan": "passed",
+    "frame_pairs_asan_ubsan": "passed",
+    "real_usb_scan": "passed; final 11 APs; independent active-AP BSSID/channel/SSID match",
+    "uart_init_and_internal_loopback": "passed; USB boot capture reports ESP_OK",
+    "physical_uart_jumper": "not performed",
+    "usb_scansta_and_stop": "passed; 2 station/AP pairs, cancellation/recovery",
+    "master_parser_actual_radio_records": "passed; 11 AP and 2 STA records",
+    "flash_hashes": "passed"
+  },
+  "sha256": {
+    "main/radio_node.c": "1b34266238745fbb4c31494271123378208a333b9cd6635a33a3cdd9f2feb2d1",
+    "main/command_input.c": "54550d3234c900841fa31512ad38dbf991f6454a5c6dcda49af14823ea9dab2b",
+    "main/command_input.h": "8045dc36b859407c279bc2b870d9e3568dba5e9c5f45695edad8842884deda9e",
+    "main/CMakeLists.txt": "531e71ffe87aac57836c85e97ec4bc39109f71e28db5895ae8ab6a385b8a0db4",
+    "main/frame_pairs.c": "ae09aefa1f05a2cb10a08786fb56222b0e7875d0d28077fcd427f554bf807d71",
+    "main/frame_pairs.h": "42dded88f4086471d4daa000416f5151b7da0f41242eada57de0b4b17de9e0de",
+    "tests/serial_check.py": "ab9e708b3b5608b02f1936a84a37ec8bc03ba90ac1ce3a48efc6773629df9e1e",
+    "tests/test_command_input.c": "a154e9a019f25436940409bacf272b563f3263876ef1c108b290e8861b5ec1e8",
+    "README.md": "cc820d8bd8a6659c267cd78df0d77fa4fcb2558a65afccefaf44f2b8b37bbfcd",
+    "sdkconfig": "2ea325e68c18c5958f5184f867b81a0836232760be01974a1c1de177e9316f73",
+    "sdkconfig.defaults": "b6643e34f8d7352ce7cc74031a14f2fad16a037f269d2186ecefd58bde3409ce",
+    "build/radio_node.bin": "27cf030a5fef61198b392fbf0db8bdcc397ed7d957f6909250070c4fadff3ed2",
+    "build/bootloader/bootloader.bin": "72054c20d2c905bd768461f2caaa2720bf2b791a98a5f0fc908f1c2b6735ea53",
+    "build/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+    "validation/uart-chip-id.log": "dbd7e5be021369ba6fa3eb7d881eb5d9e599fce7b46cfea43e72ad83449135bc",
+    "validation/uart-build.log": "b683fd5495ed81ad45c3af3b7a4e9d8552e9f812d1ff86806edd732382b4c544",
+    "validation/uart-flash.log": "1124b36df2ddee4c8461d37996be839b9d6e90ab52f48040363d53619afe7d40",
+    "validation/uart-boot.log": "4c70cd2904f413bc1121bed69ff221897496bb924760082558b2313f905b39ec",
+    "validation/uart-SCANAP.txt": "d97a23e97825e7cf18075836e9a29a118065fcefe9f3a5efad4fc2534254fd67",
+    "validation/uart-SCANSTA.txt": "c2ff9998fb10ca5f3b2800084707665e746394dd3dc2bf60e1b5fa0b3aad00a1",
+    "validation/uart-checks.json": "b2db8a331e3148b201393a9134bc12980069293a810ba13a9eb0597e5b56a2fc",
+    "validation/uart-test.log": "d9aa17ae774a18782bdf20d80deeae363e63b6dd1abcfd0394e51f17e37cff9e",
+    "validation/uart-host-wifi.txt": "359ec2f44d55463cedcb7c56ab14af5fd2350eb282029f20e244eac76300cfdb",
+    "validation/uart-scan-corroboration.json": "b99befa0676e8afdff58f13e17ac5f676c6ebebf414caef2b3f989461ae5727d",
+    "validation/uart-master-parser.log": "beed0034f7557e526e14709873583fb7c569a41082b37a25457a355681225388"
+  },
+  "verified_utc": "2026-11-24T17:19:55.142804+00:00",
+  "confirmed_radio_mac": "84:C7:BB:FC:64:98",
+  "port": "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_84:C7:BB:FC:64:98-if00",
+  "flash": {
+    "esptool": "5.6.0",
+    "baud": 460800,
+    "verified_flash_images": 3
+  },
+  "solo_checks": {
+    "port": "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_84:C7:BB:FC:64:98-if00",
+    "stage": "uart",
+    "uart_boot": "UART1 ready TX=0 RX=1 baud=115200 8N1; internal loopback PASS (ESP_OK)",
+    "scanap_seconds": 2.387,
+    "ap_count": 9,
+    "stop_ap_ms": 20.6,
+    "station_pairs": 2,
+    "scansta_seconds": 6.038,
+    "stop_sta_ms": 20.3,
+    "repeat_stop_ap_ms": [
+      20.5,
+      40.5,
+      20.4
+    ],
+    "repeat_stop_sta_ms": [
+      20.7,
+      20.3,
+      20.6
+    ],
+    "final_ap_count": 11
+  },
+  "scan_corroboration": {
+    "real_scan": true,
+    "radio_ap_count": 11,
+    "independent_matches": [
+      {
+        "bssid": "20:E5:2A:0C:FD:59",
+        "ssid": "JamieNet_2GEXT",
+        "channel": 3,
+        "radio_rssi_dbm": -85,
+        "host_source": "active NetworkManager Wi-Fi connection"
+      }
+    ],
+    "host_interface": "wlp3s0",
+    "host_connection_changed": false
+  },
+  "limitations": [
+    "UART internal peripheral loopback passed; no physical TX-to-RX jumper or soldered master/radio link was tested.",
+    "Master remains STUB_MODE=1; its firmware/configuration were not changed."
+  ],
+  "evidence": [
+    "validation/uart-chip-id.log",
+    "validation/uart-build.log",
+    "validation/uart-flash.log",
+    "validation/uart-boot.log",
+    "validation/uart-SCANAP.txt",
+    "validation/uart-SCANSTA.txt",
+    "validation/uart-checks.json",
+    "validation/uart-test.log",
+    "validation/uart-host-wifi.txt",
+    "validation/uart-scan-corroboration.json",
+    "validation/uart-master-parser.log"
+  ],
+  "master_documentation_update": {
+    "path": "/root/ghostnet_master/README.md",
+    "sha256": "ae66c67db53bfca2a1924361d928f789a32e60f8ebc4052d1177c3093b95fa29"
+  }
+}

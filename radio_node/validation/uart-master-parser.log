@@ -1,0 +1,3 @@
+Validated 11 records from /root/radio_node/validation/uart-SCANAP.txt
+Validated 2 records from /root/radio_node/validation/uart-SCANSTA.txt
+AP and STA protocol tests passed

@@ -1,0 +1,39 @@
+{
+  "port": "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_84:C7:BB:FC:64:98-if00",
+  "stage": "uart",
+  "uart_boot": "UART1 ready TX=0 RX=1 baud=115200 8N1; internal loopback PASS (ESP_OK)",
+  "scanap_seconds": 2.387,
+  "ap_count": 9,
+  "stop_ap_ms": 20.6,
+  "station_pairs": 2,
+  "scansta_seconds": 6.038,
+  "stop_sta_ms": 20.3,
+  "repeat_stop_ap_ms": [
+    20.5,
+    40.5,
+    20.4
+  ],
+  "repeat_stop_sta_ms": [
+    20.7,
+    20.3,
+    20.6
+  ],
+  "final_ap_count": 11
+}
+Actual SCANAP response:
+AP 0 C0:3F:0E:DD:28:10 -44 1 dd-wrt
+AP 1 38:88:71:5A:09:96 -69 11 Verizon_7T6HCW
+AP 2 48:F8:B3:A0:57:74 -70 3 JamieNet
+AP 3 4A:F8:B3:A0:57:76 -70 3 
+AP 4 10:05:01:0A:D4:78 -71 6 myhome
+AP 5 26:05:01:0A:D4:78 -71 6 
+AP 6 2A:05:01:0A:D4:78 -76 6 
+AP 7 E8:FC:AF:BF:30:BC -78 11 ngHub_319451N900687
+AP 8 20:E5:2A:0C:FD:59 -85 3 JamieNet_2GEXT
+AP 9 CC:F4:11:7D:11:EF -92 11 Herzkhoffs
+AP 10 C6:D4:54:8E:09:4C -93 6 Homebase1
+DONE
+Actual SCANSTA response:
+STA 72:21:8F:85:0F:45 48:F8:B3:A0:57:74
+STA 10:98:C3:09:20:35 C0:3F:0E:DD:28:10
+DONE

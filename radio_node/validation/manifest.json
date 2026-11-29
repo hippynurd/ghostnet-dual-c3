@@ -1,0 +1,34 @@
+{
+  "toolchain": "ESP-IDF v5.3.1 / riscv32-esp-elf GCC 13.2.0",
+  "port": "/dev/ttyACM0",
+  "checks": {
+    "port": "/dev/ttyACM0",
+    "stage": "final",
+    "scanap_seconds": 2.563,
+    "ap_count": 18,
+    "stop_ap_ms": 20.2,
+    "station_pairs": 5,
+    "scansta_seconds": 6.072,
+    "stop_sta_ms": 20.5,
+    "repeat_stop_ap_ms": [
+      20.3,
+      20.4,
+      20.4
+    ],
+    "repeat_stop_sta_ms": [
+      20.5,
+      20.5,
+      20.5
+    ],
+    "final_ap_count": 15
+  },
+  "sha256": {
+    "main/radio_node.c": "a721c8a44d7384b5ab1f24b4493038ddc67c6807e65a33c868a50a811c946868",
+    "main/frame_pairs.c": "ae09aefa1f05a2cb10a08786fb56222b0e7875d0d28077fcd427f554bf807d71",
+    "main/frame_pairs.h": "42dded88f4086471d4daa000416f5151b7da0f41242eada57de0b4b17de9e0de",
+    "sdkconfig.defaults": "b6643e34f8d7352ce7cc74031a14f2fad16a037f269d2186ecefd58bde3409ce",
+    "build/radio_node.bin": "5a13942dbf8bcc210d3c88f1e921a951f9e9ea2fe44d9cc837b772a52a68ac6c",
+    "build/bootloader/bootloader.bin": "72054c20d2c905bd768461f2caaa2720bf2b791a98a5f0fc908f1c2b6735ea53",
+    "build/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+  }
+}

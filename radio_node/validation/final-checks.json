@@ -1,0 +1,21 @@
+{
+  "port": "/dev/ttyACM0",
+  "stage": "final",
+  "scanap_seconds": 2.563,
+  "ap_count": 18,
+  "stop_ap_ms": 20.2,
+  "station_pairs": 5,
+  "scansta_seconds": 6.072,
+  "stop_sta_ms": 20.5,
+  "repeat_stop_ap_ms": [
+    20.3,
+    20.4,
+    20.4
+  ],
+  "repeat_stop_sta_ms": [
+    20.5,
+    20.5,
+    20.5
+  ],
+  "final_ap_count": 15
+}

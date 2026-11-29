@@ -1,0 +1,22 @@
+{
+  "port": "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_84:C7:BB:FC:64:98-if00",
+  "stage": "uart-gpio45",
+  "uart_boot": "UART1 ready TX=4 RX=5 baud=115200 8N1; internal loopback PASS (ESP_OK)",
+  "scanap_seconds": 2.596,
+  "ap_count": 11,
+  "stop_ap_ms": 20.4,
+  "station_pairs": 1,
+  "scansta_seconds": 6.034,
+  "stop_sta_ms": 20.5,
+  "repeat_stop_ap_ms": [
+    20.7,
+    20.6,
+    20.5
+  ],
+  "repeat_stop_sta_ms": [
+    20.3,
+    20.4,
+    20.6
+  ],
+  "final_ap_count": 8
+}

@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140a16">
+<title>Ghost Console · GhostNet</title>
+<style>
+  /* served by the device over GhostNet (offline): everything inline, system fonts only */
+  :root{
+    --bg:#140a16; --panel:#1d1122; --panel2:#271531; --raised:#321c3d;
+    --fg:#efe8f3; --muted:#9c88aa; --line:#3b2648;
+    --accent:#ff7d33; --accent2:#e23769;
+    --good:#3ad98b; --warn:#f6b73c; --bad:#ff5d6c;
+    --mono:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
+    --ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ui);
+       font-size:15px;line-height:1.45;display:flex;flex-direction:column;
+       -webkit-text-size-adjust:100%}
+  .wrap{width:100%;max-width:960px;margin:0 auto;flex:1;display:flex;
+        flex-direction:column;min-height:0;
+        padding-left:max(12px,env(safe-area-inset-left,0px));
+        padding-right:max(12px,env(safe-area-inset-right,0px))}
+
+  header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0 8px}
+  .brand{font-family:var(--mono);font-weight:700;font-size:18px;letter-spacing:.5px}
+  .brand .g{color:var(--accent)} .brand .e{color:var(--accent2)}
+  .status{font-family:var(--mono);font-size:12px;color:var(--muted);
+          display:flex;align-items:center;gap:7px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--bad);
+       box-shadow:0 0 0 3px rgba(255,93,108,.18)}
+  .dot.on{background:var(--good);box-shadow:0 0 0 3px rgba(58,217,139,.18)}
+  .count{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .count b{color:var(--fg)}
+  header .spacer{margin-left:auto}
+  .panic{color:var(--bad);border-color:#5a2230;background:var(--raised);
+         font-size:12px;font-weight:700;padding:7px 11px;min-height:0;border-radius:9px}
+
+  button{font-family:var(--ui);font-size:14px;font-weight:600;cursor:pointer;
+         color:var(--fg);background:var(--raised);border:1px solid var(--line);
+         border-radius:10px;padding:10px 14px;min-height:42px}
+  button:hover{border-color:var(--accent)}
+  button:active{transform:translateY(1px)}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));
+                 border:none;color:#1a0d10}
+  button.danger{color:var(--bad);border-color:#5a2230}
+  button.sm{padding:7px 11px;min-height:0;font-size:13px;font-weight:500}
+
+  .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;
+        -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap;font-family:var(--mono);font-size:13px;font-weight:600;
+       color:var(--muted);background:var(--panel);border:1px solid var(--line);
+       border-radius:999px;padding:9px 15px;min-height:0;letter-spacing:.3px}
+  .tab.on{color:#1a0d10;background:linear-gradient(135deg,var(--accent),var(--accent2));
+          border-color:transparent}
+
+  .panels{flex:1;min-height:0;position:relative;display:flex}
+  .panel{display:none;flex-direction:column;width:100%;min-height:0;overflow:auto;
+         border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .panel.on{display:flex}
+  .pad{padding:14px}
+  .panel h3{font-family:var(--mono);font-size:12px;letter-spacing:.6px;
+            text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+  .panel h3.mt{margin-top:22px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .row.tight{gap:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+
+  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
+  .field label{font-size:12px;color:var(--muted);font-family:var(--mono);letter-spacing:.3px}
+  input[type=text],input[type=number],select,textarea{
+    width:100%;font-family:var(--mono);font-size:14px;color:var(--fg);
+    background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px}
+  textarea{resize:vertical;min-height:52px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+
+  .scanbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+           padding:12px;border-bottom:1px solid var(--line)}
+  .selchip{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .selchip b{color:var(--accent)}
+  .tablewrap{flex:1;min-height:0;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{position:sticky;top:0;background:var(--panel2);text-align:left;
+           font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.6px;
+           text-transform:uppercase;color:var(--muted);padding:11px 12px;
+           border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;
+           user-select:none}
+  thead th .ar{color:var(--accent);margin-left:3px}
+  tbody td{padding:10px 12px;border-bottom:1px solid rgba(59,38,72,.5);vertical-align:middle}
+  tbody tr[onclick]{cursor:pointer}
+  tbody tr:active{background:rgba(255,125,51,.08)}
+  tbody tr.selrow{background:rgba(255,125,51,.14)}
+  tbody tr.selrow td{border-bottom-color:var(--accent)}
+  tbody tr.stale{opacity:.45}
+  tbody tr.stale td{color:var(--muted)}
+  .idx{font-family:var(--mono);color:var(--muted);width:38px}
+  .mono{font-family:var(--mono);font-size:13px}
+  .ssid{font-weight:600;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ssid.hidden{color:var(--muted);font-style:italic;font-weight:400}
+  .sub{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px}
+  .vendor{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .sig{display:flex;align-items:center;gap:9px;min-width:120px}
+  .sig .n{font-family:var(--mono);font-variant-numeric:tabular-nums;width:44px;text-align:right}
+  .meter{flex:1;height:7px;border-radius:4px;background:var(--panel2);overflow:hidden;min-width:48px}
+  .meter i{display:block;height:100%;border-radius:4px}
+  .empty{padding:34px 16px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:13px}
+
+  .hunt-big{font-family:var(--mono);font-variant-numeric:tabular-nums;
+            font-size:68px;font-weight:700;line-height:1;text-align:center;margin:6px 0 2px}
+  .hunt-unit{font-size:22px;color:var(--muted)}
+  .hunt-trend{text-align:center;font-family:var(--mono);font-size:15px;
+              font-weight:700;letter-spacing:.5px;margin-bottom:14px;min-height:20px}
+  .hunt-bar{height:20px;border-radius:10px;background:var(--panel2);overflow:hidden;margin-bottom:16px}
+  .hunt-bar i{display:block;height:100%;border-radius:10px;transition:width .3s,background .3s}
+  .spark{display:flex;align-items:flex-end;gap:2px;height:60px;
+         background:#0e060f;border:1px solid var(--line);border-radius:10px;padding:7px}
+  .spark i{flex:1;border-radius:2px 2px 0 0;min-height:2px}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--warn);
+       border:1px solid #5a4620;background:rgba(246,183,60,.08);border-radius:6px;
+       padding:2px 7px;margin-left:6px}
+
+  .raw-in{display:flex;gap:8px;margin-bottom:10px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .chip{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--panel2);
+        border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:0;font-weight:500}
+
+  .logrow{display:flex;align-items:center;gap:10px;padding:10px 0 6px}
+  .logrow h2{font-family:var(--mono);font-size:12px;font-weight:600;margin:0;
+             letter-spacing:.5px;color:var(--muted);text-transform:uppercase}
+  .logrow .spacer{margin-left:auto}
+  .log{font-family:var(--mono);font-size:12px;line-height:1.5;color:#bfa9cd;
+       background:#0e060f;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+       height:120px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin-bottom:14px}
+  .log.collapsed{display:none}
+
+  .ov{position:fixed;inset:0;background:rgba(8,4,10,.72);display:none;
+      align-items:center;justify-content:center;padding:22px;z-index:20}
+  .ov.on{display:flex}
+  .modal{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);
+         border-radius:14px;padding:18px}
+  .modal .mt{font-weight:700;margin-bottom:6px}
+  .modal .mb{color:var(--muted);font-size:14px;margin-bottom:16px;word-break:break-word}
+  .modal .mrow{display:flex;gap:8px}
+  .modal .mrow button{flex:1}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+         background:var(--raised);border:1px solid var(--accent);color:var(--fg);
+         font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;
+         transition:opacity .2s,transform .2s;z-index:30;pointer-events:none;max-width:90vw}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  :root{color-scheme:dark}
+  [hidden]{display:none!important}
+  body{min-height:100%;height:auto}
+  .wrap{min-height:100svh;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+  .panels{flex:none;min-width:0}
+  .panel{min-height:330px;overflow:visible;min-width:0}
+  .panel[data-p="scan"]{min-height:360px}
+  .mode{margin:0 0 8px}
+  .tabs{flex-shrink:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .tab{min-height:44px;flex-shrink:0}
+  .tab[data-unsupported]:after{content:" · soon";font-size:10px;opacity:.75}
+  .scanbar button{min-height:44px}
+  .scan-status{padding:10px 12px;margin:0;color:var(--muted);font-size:13px;min-height:40px;overflow-wrap:anywhere}
+  .result-heading{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:4px 12px 10px}
+  .result-heading h2{font-family:var(--mono);font-size:12px;margin:0;text-transform:uppercase;letter-spacing:.6px}
+  .result-heading .hint{margin:0;font-size:11px}
+  .tablewrap{flex:none;max-height:52svh;min-height:190px;border-top:1px solid var(--line)}
+  th,td{white-space:nowrap}thead th{cursor:default}
+  td:nth-child(2){white-space:pre}
+  td.ssid{max-width:260px;overflow:visible;text-overflow:clip}
+  .unsupported{margin:12px 12px 0;padding:12px;border:1px solid #5a4620;border-radius:10px;background:rgba(246,183,60,.08);color:var(--warn);font-size:13px}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}
+  button:disabled:hover{border-color:var(--line)}button:disabled:active{transform:none}
+  input,select,textarea,.field,.two>*,.three>*{min-width:0}
+  .raw-in{flex-wrap:wrap}.raw-in input{min-width:180px}
+  .log{flex-shrink:0;margin:0;height:120px}
+  footer{padding-top:10px;color:var(--muted);font-size:11px;font-family:var(--mono)}
+  footer a{color:inherit}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media(max-width:480px){.two{grid-template-columns:1fr}.scanbar{gap:6px}.scanbar button{flex:1;padding:10px 9px;font-size:13px}.status{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand"><span class="g">Ghost</span> <span class="e">Console</span></span>
+    <span class="status"><span id="dot" class="dot"></span><span id="stat">connecting&hellip;</span></span>
+    <span class="spacer"></span>
+    <span id="count" class="count">0 results</span>
+  </header>
+
+  <p id="mode" class="hint mode">Connecting to the host…</p>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Console tabs">
+    <button class="tab on" data-t="scan" id="tab-scan" role="tab" aria-controls="panel-scan" aria-selected="true" tabindex="0">Scan</button>
+    <button class="tab" id="tab-attack" data-t="attack" role="tab" aria-controls="panel-attack" aria-selected="false" tabindex="-1" data-unsupported title="Not yet supported by the radio">Attack</button>
+    <button class="tab" id="tab-portal" data-t="portal" role="tab" aria-controls="panel-portal" aria-selected="false" tabindex="-1" data-unsupported title="Not yet supported by the radio">Portal</button>
+    <button class="tab"     data-t="ble" id="tab-ble" role="tab" aria-controls="panel-ble" aria-selected="false" tabindex="-1" data-unsupported title="Not yet supported by the radio">BLE</button>
+    <button class="tab"     data-t="net" id="tab-net" role="tab" aria-controls="panel-net" aria-selected="false" tabindex="-1" data-unsupported title="Not yet supported by the radio">Network</button>
+    <button class="tab"     data-t="hunt" id="tab-hunt" role="tab" aria-controls="panel-hunt" aria-selected="false" tabindex="-1" data-unsupported title="Not yet supported by the radio">Hunt</button>
+    <button class="tab"     data-t="rgb" id="tab-rgb" role="tab" aria-controls="panel-rgb" aria-selected="false" tabindex="-1" data-unsupported title="Not yet supported by the radio">RGB</button>
+    <button class="tab"     data-t="term" id="tab-term" role="tab" aria-controls="panel-term" aria-selected="false" tabindex="-1" data-unsupported title="Not yet supported by the radio">Terminal</button>
+  </nav>
+
+  <div class="panels">
+
+    <!-- SCAN -->
+    <section class="panel on" data-p="scan" id="panel-scan" role="tabpanel" aria-labelledby="tab-scan">
+      <div class="scanbar" aria-label="Scan controls">
+        <button id="scan-ap" class="primary">&#9679; Scan APs</button>
+        <button id="scan-sta">Scan Stations</button>
+        <button id="stop">Stop</button>
+      </div>
+      <p id="status" class="scan-status" role="status" aria-live="polite">Ready when you are.</p>
+      <div class="result-heading"><h2 id="results-title">Access points</h2><span class="hint">Latest completed scan</span></div>
+      <div class="tablewrap">
+        <table aria-label="Scan results"><thead id="table-head"></thead><tbody id="table-body"></tbody></table>
+        <div id="empty" class="empty">No scan yet — tap Scan APs.</div>
+      </div>
+    </section>
+
+    <!-- ATTACK -->
+    <section class="panel" data-p="attack" id="panel-attack" role="tabpanel" aria-labelledby="tab-attack" hidden>
+      <p class="unsupported" id="unsupported-attack"><strong>Attack</strong> · Not yet supported by the radio.</p>
+      <fieldset disabled aria-describedby="unsupported-attack"><legend class="sr-only">Attack controls unavailable</legend>
+      <div class="pad">
+        <h3>Target</h3>
+        <p class="hint" id="atgt">Target selection and transmit controls are reserved for future radio support.</p>
+
+        <h3 class="mt">Deauth</h3>
+        <div class="row">
+          <button class="danger" data-guard="Deauth AP" data-confirm="Send deauthentication frames to the selected access point?" disabled>Deauth target</button>
+          <button disabled>Stop deauth</button>
+        </div>
+
+        <h3 class="mt">Beacon spam</h3>
+        <div class="grid">
+          <button data-guard="Beacon spam" data-confirm="Start transmitting random beacons?" disabled>Random</button>
+          <button data-guard="Beacon spam" data-confirm="Start transmitting Rickroll beacons?" disabled>Rickroll</button>
+          <button data-guard="Beacon spam" data-confirm="Start transmitting beacons from the AP list?" disabled>From AP list</button>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label>custom SSID</label>
+          <div class="row tight">
+            <input id="b_ssid" type="text" placeholder="My Fake AP" autocomplete="off" style="flex:1" disabled>
+            <button data-guard="Beacon spam" data-confirm="Start transmitting beacons for the custom SSID?" disabled>Spam</button>
+          </div>
+        </div>
+        <div class="row"><button disabled>Stop spam</button></div>
+      </div>
+          </fieldset>
+    </section>
+
+    <!-- PORTAL -->
+    <section class="panel" data-p="portal" id="panel-portal" role="tabpanel" aria-labelledby="tab-portal" hidden>
+      <p class="unsupported" id="unsupported-portal"><strong>Portal</strong> · Not yet supported by the radio.</p>
+      <fieldset disabled aria-describedby="unsupported-portal"><legend class="sr-only">Portal controls unavailable</legend>
+      <div class="pad">
+        <h3>Evil Portal &mdash; online</h3>
+        <p class="hint">Portal configuration is reserved for future radio support.</p>
+        <div class="field"><label>portal URL</label><input id="p_url" type="text" placeholder="http://example.com/portal" autocomplete="off" disabled></div>
+        <div class="two">
+          <div class="field"><label>portal SSID</label><input id="p_ssid" type="text" autocomplete="off" disabled></div>
+          <div class="field"><label>portal password</label><input id="p_pass" type="text" autocomplete="off" disabled></div>
+        </div>
+        <div class="two">
+          <div class="field"><label>AP SSID</label><input id="p_apssid" type="text" autocomplete="off" disabled></div>
+          <div class="field"><label>domain</label><input id="p_domain" type="text" placeholder="login.local" autocomplete="off" disabled></div>
+        </div>
+        <div class="row">
+          <button class="danger" data-guard="Start Evil Portal" data-confirm="Bring up an access point serving the configured portal?" disabled>Start portal</button>
+          <button disabled>Stop portal</button>
+        </div>
+        <h3 class="mt">Offline mode <span class="tag">needs SD / Flipper &mdash; N/A on bare C3</span></h3>
+        <p class="hint">Offline portal reads an HTML file from storage. This board has no SD card, so this is here for reference only.</p>
+        <div class="field"><label>file path</label><input id="p_file" type="text" placeholder="/portal.html" autocomplete="off" disabled></div>
+      </div>
+          </fieldset>
+    </section>
+
+    <!-- BLE -->
+    <section class="panel" data-p="ble" id="panel-ble" role="tabpanel" aria-labelledby="tab-ble" hidden>
+      <p class="unsupported" id="unsupported-ble"><strong>BLE</strong> · Not yet supported by the radio.</p>
+      <fieldset disabled aria-describedby="unsupported-ble"><legend class="sr-only">BLE controls unavailable</legend>
+      <div class="pad">
+        <h3>BLE scan</h3>
+        <p class="hint">BLE scanning is unavailable in the current radio firmware.</p>
+        <div class="grid">
+          <button disabled>Find Flippers</button>
+          <button disabled>AirTag scan</button>
+          <button disabled>Spam detector</button>
+          <button disabled>Raw BLE</button>
+        </div>
+        <div class="row" style="margin-top:10px"><button disabled>Stop BLE scan</button></div>
+
+        <h3 class="mt">BLE wardriving</h3>
+        <p class="hint">Logs BLE + GPS fixes (needs a GPS module for coordinates).</p>
+        <div class="row">
+          <button disabled>Start wardriving</button>
+          <button disabled>Stop</button>
+        </div>
+      </div>
+          </fieldset>
+    </section>
+
+    <!-- NETWORK -->
+    <section class="panel" data-p="net" id="panel-net" role="tabpanel" aria-labelledby="tab-net" hidden>
+      <p class="unsupported" id="unsupported-net"><strong>Network</strong> · Not yet supported by the radio.</p>
+      <fieldset disabled aria-describedby="unsupported-net"><legend class="sr-only">Network controls unavailable</legend>
+      <div class="pad">
+        <h3>Port scan</h3>
+        <p class="hint">Device must be joined to a network (see Connect) for IP targets.</p>
+        <div class="field"><label>target</label><input id="n_target" type="text" value="local" autocomplete="off" placeholder="local or 192.168.4.23" disabled></div>
+        <div class="two">
+          <div class="field"><label>mode</label>
+            <select id="n_mode" disabled>
+              <option value="-C">common ports (-C)</option>
+              <option value="-A">all ports (-A)</option>
+              <option value="range">range&hellip;</option>
+            </select>
+          </div>
+          <div class="field"><label>range (start-end)</label><input id="n_range" type="text" placeholder="1-1024" autocomplete="off" disabled></div>
+        </div>
+        <div class="row"><button data-guard="Port scan" data-confirm="Send port probes to the configured target?" disabled>Scan ports</button></div>
+
+        <h3 class="mt">Connect to WiFi</h3>
+        <div class="two">
+          <div class="field"><label>SSID</label><input id="c_ssid" type="text" autocomplete="off" disabled></div>
+          <div class="field"><label>password</label><input id="c_pass" type="text" autocomplete="off" disabled></div>
+        </div>
+        <div class="row"><button data-guard="Connect to WiFi" data-confirm="Associate the radio with the configured WiFi network?" disabled>Connect</button></div>
+
+        <h3 class="mt">DIAL cast</h3>
+        <p class="hint">Casts a random YouTube video to DIAL/smart TVs on the LAN.</p>
+        <div class="row"><button class="danger" data-guard="DIAL cast" data-confirm="Cast a video to DIAL devices on the LAN?" disabled>DIAL cast</button></div>
+
+        <h3 class="mt">Power printer</h3>
+        <div class="field"><label>printer IP</label><input id="pr_ip" type="text" placeholder="192.168.4.30" autocomplete="off" disabled></div>
+        <div class="field"><label>text</label><textarea id="pr_text" placeholder="message" disabled></textarea></div>
+        <div class="two">
+          <div class="field"><label>font size</label><input id="pr_size" type="number" value="2" min="1" disabled></div>
+          <div class="field"><label>align</label>
+            <select id="pr_align" disabled>
+              <option>CM</option><option>TL</option><option>TR</option><option>BR</option><option>BL</option>
+            </select>
+          </div>
+        </div>
+        <div class="row"><button class="danger" data-guard="Power printer" data-confirm="Send the configured text to the printer?" disabled>Send to printer</button></div>
+      </div>
+          </fieldset>
+    </section>
+
+    <!-- HUNT -->
+    <section class="panel" data-p="hunt" id="panel-hunt" role="tabpanel" aria-labelledby="tab-hunt" hidden>
+      <p class="unsupported" id="unsupported-hunt"><strong>Hunt</strong> · Not yet supported by the radio.</p>
+      <fieldset disabled aria-describedby="unsupported-hunt"><legend class="sr-only">Hunt controls unavailable</legend>
+      <div class="pad">
+        <h3>Fox hunt</h3>
+        <p class="hint">Signal tracking, repeated scans and audio cues are reserved for future radio support.</p>
+        <div class="row tight">
+          <select id="h_sel" style="flex:1" disabled></select>
+          <button disabled>Lock</button>
+          <button disabled>Stop</button>
+          <button id="h_snd" disabled>Sound: off</button>
+        </div>
+        <div style="margin-top:16px">
+          <div class="hunt-big" id="h_big">&mdash;<span class="hunt-unit"> dBm</span></div>
+          <div class="hunt-trend" id="h_trend"></div>
+          <div class="hunt-bar"><i id="h_fill" style="width:0%"></i></div>
+          <div class="spark" id="h_spark"></div>
+          <p class="hint" id="h_status" style="margin-top:12px">Idle.</p>
+        </div>
+      </div>
+          </fieldset>
+    </section>
+
+    <!-- RGB -->
+    <section class="panel" data-p="rgb" id="panel-rgb" role="tabpanel" aria-labelledby="tab-rgb" hidden>
+      <p class="unsupported" id="unsupported-rgb"><strong>RGB</strong> · Not yet supported by the radio.</p>
+      <fieldset disabled aria-describedby="unsupported-rgb"><legend class="sr-only">RGB controls unavailable</legend>
+      <div class="pad">
+        <h3>Effects <span class="tag">planned</span></h3>
+        <div class="grid">
+          <button disabled>Rainbow</button>
+          <button disabled>Police</button>
+          <button disabled>Strobe</button>
+          <button disabled>rgbmode</button>
+        </div>
+        <h3 class="mt">Pin config</h3>
+        <p class="hint">LED pin configuration is unavailable in the current radio firmware.</p>
+        <div class="three">
+          <div class="field"><label>R pin</label><input id="g_r" type="number" min="0" disabled></div>
+          <div class="field"><label>G pin</label><input id="g_g" type="number" min="0" disabled></div>
+          <div class="field"><label>B pin</label><input id="g_b" type="number" min="0" disabled></div>
+        </div>
+        <div class="row"><button disabled>Set pins</button></div>
+      </div>
+          </fieldset>
+    </section>
+
+    <!-- TERMINAL -->
+    <section class="panel" data-p="term" id="panel-term" role="tabpanel" aria-labelledby="tab-term" hidden>
+      <p class="unsupported" id="unsupported-term"><strong>Terminal</strong> · Not yet supported by the radio.</p>
+      <fieldset disabled aria-describedby="unsupported-term"><legend class="sr-only">Terminal controls unavailable</legend>
+      <div class="pad">
+        <h3>Raw command</h3>
+        <form class="raw-in">
+          <input id="raw" type="text" placeholder="Raw commands unavailable" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1" disabled>
+          <button type="submit" disabled>Send</button>
+        </form>
+        <div class="chips" id="chips"></div>
+        <p class="hint" style="margin-top:14px">Raw command entry is disabled. Use the Scan tab for AP scans, station scans and Stop.</p>
+      </div>
+          </fieldset>
+    </section>
+
+  </div>
+
+  <div class="logrow">
+    <h2>Scan activity</h2>
+    <span class="spacer"></span>
+    <button id="clear-log" class="sm danger">Clear</button>
+    <button class="sm" id="logbtn">hide</button>
+  </div>
+  <pre id="log" class="log" aria-label="Local scan activity"></pre>
+  <footer>GhostNet · <a href="/">192.168.4.1</a> · Two-chip console</footer>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ov_t" aria-describedby="ov_b" hidden>
+  <div class="modal">
+    <div class="mt" id="ov_t">Confirm</div>
+    <div class="mb" id="ov_b"></div>
+    <div class="mrow">
+      <button id="guard-cancel">Cancel</button>
+      <button class="primary" id="guard-confirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+
+'use strict';
+const MAC='[0-9A-Fa-f]{2}(?::[0-9A-Fa-f]{2}){5}';
+const AP=new RegExp('^AP (\\d+) ('+MAC+') (-?\\d+) (\\d+) (.*)$');
+const STA=new RegExp('^STA ('+MAC+') ('+MAC+')$');
+const elements=Object.fromEntries(['mode','status','results-title','count','table-head','table-body','empty','scan-ap','scan-sta','stop','dot','stat','log','logbtn','clear-log','ov','ov_t','ov_b','guard-confirm','guard-cancel','toast'].map(id=>[id,document.getElementById(id)]));
+let activeController=null, generation=0;
+// Local shell actions never send radio commands. Unsupported panels have no
+// transport handlers; guard confirmations remain in place for future support.
+const tabs=Array.from(document.querySelectorAll('[role="tab"]'));
+function showTab(name){
+  const target=tabs.find(button=>button.dataset.t===name);if(!target)return;
+  tabs.forEach(button=>{const selected=button===target;button.classList.toggle('on',selected);button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;});
+  document.querySelectorAll('[role="tabpanel"]').forEach(panel=>{const selected=panel.dataset.p===name;panel.hidden=!selected;panel.classList.toggle('on',selected);});
+}
+tabs.forEach((button,index)=>{
+  button.addEventListener('click',()=>showTab(button.dataset.t));
+  button.addEventListener('keydown',event=>{
+    let next=index;
+    if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+    else if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;
+    else if(event.key==='Home')next=0;
+    else if(event.key==='End')next=tabs.length-1;
+    else return;
+    event.preventDefault();showTab(tabs[next].dataset.t);tabs[next].focus();
+  });
+});
+function setConnection(up){elements.dot.classList.toggle('on',up);elements.stat.textContent=up?'host connected':'host unavailable';}
+function appendLog(text){const log=elements.log;log.textContent=(log.textContent+text+'\n').slice(-12000);log.scrollTop=log.scrollHeight;}
+elements['clear-log'].addEventListener('click',()=>{elements.log.textContent='';});
+elements.logbtn.addEventListener('click',()=>{const hidden=elements.log.classList.toggle('collapsed');elements.logbtn.textContent=hidden?'show':'hide';elements.logbtn.setAttribute('aria-expanded',String(!hidden));});
+elements.logbtn.setAttribute('aria-expanded','true');elements.logbtn.setAttribute('aria-controls','log');
+let pendingFn=null, guardOrigin=null, toastTimer=null;
+function toast(message){elements.toast.textContent=message;elements.toast.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>elements.toast.classList.remove('on'),2500);}
+function guard(title,body,fn){guardOrigin=document.activeElement;pendingFn=fn;elements.ov_t.textContent=title;elements.ov_b.textContent=body;elements.ov.hidden=false;elements.ov.classList.add('on');elements['guard-cancel'].focus();}
+function cancelGuard(){elements.ov.classList.remove('on');elements.ov.hidden=true;pendingFn=null;if(guardOrigin)guardOrigin.focus();}
+function confirmGuard(){const action=pendingFn;cancelGuard();if(action)action();}
+document.querySelectorAll('[data-guard]').forEach(button=>button.addEventListener('click',()=>{
+  if(button.disabled||button.closest('fieldset:disabled'))return;
+  guard(button.dataset.guard,button.dataset.confirm,()=>toast('Not yet supported by the radio.'));
+}));
+document.querySelectorAll('[data-p]:not([data-p="scan"]) form').forEach(form=>form.addEventListener('submit',event=>event.preventDefault()));
+elements['guard-cancel'].addEventListener('click',cancelGuard);
+elements['guard-confirm'].addEventListener('click',confirmGuard);
+elements.ov.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){event.preventDefault();cancelGuard();}
+  if(event.key==='Tab'){event.preventDefault();(document.activeElement===elements['guard-cancel']?elements['guard-confirm']:elements['guard-cancel']).focus();}
+});
+
+function parseResponse(text,kind){
+  if(!text.endsWith('\n'))throw new Error('Incomplete radio response: missing line ending.');
+  const lines=text.slice(0,-1).split('\n').map(line=>line.endsWith('\r')?line.slice(0,-1):line);
+  if(lines.pop()!=='DONE')throw new Error('Incomplete radio response: missing DONE.');
+  const rows=[];
+  for(const line of lines){
+    if(line.startsWith('ERR '))throw new Error('Radio error: '+line.slice(4));
+    if(kind==='ap'){
+      const m=AP.exec(line);
+      if(!m||Number(m[1])!==rows.length||Number(m[3]) < -127||Number(m[3])>0||Number(m[4])<1||Number(m[4])>196)throw new Error('Invalid AP response.');
+      rows.push({index:Number(m[1]),bssid:m[2],rssi:Number(m[3]),channel:Number(m[4]),ssid:m[5]});
+    }else{
+      const m=STA.exec(line);if(!m)throw new Error('Invalid station response.');
+      rows.push({station:m[1],bssid:m[2]});
+    }
+  }
+  return rows;
+}
+function renderResult(kind,rows){
+  const titles=kind==='ap'?['#','SSID','BSSID','Signal','Channel']:['Station MAC','AP BSSID'];
+  elements['results-title'].textContent=kind==='ap'?'Access points':'Stations';
+  elements['table-head'].replaceChildren();elements['table-body'].replaceChildren();
+  const head=document.createElement('tr');
+  for(const title of titles){const cell=document.createElement('th');cell.scope='col';cell.textContent=title;head.append(cell);}elements['table-head'].append(head);
+  for(const row of rows){
+    const tr=document.createElement('tr');
+    const values=kind==='ap'?[row.index,row.ssid===''?'(hidden)':row.ssid,row.bssid,row.rssi+' dBm',row.channel]:[row.station,row.bssid];
+    values.forEach((value,index)=>{const td=document.createElement('td');td.textContent=String(value);if(kind==='sta'||index===2)td.className='mono';tr.append(td);});
+    elements['table-body'].append(tr);
+  }
+  elements.count.textContent=rows.length+' result'+(rows.length===1?'':'s');
+  elements.empty.hidden=rows.length>0;
+  elements.empty.textContent='No '+(kind==='ap'?'access points':'stations')+' returned.';
+}
+function busy(value){elements['scan-ap'].disabled=value;elements['scan-sta'].disabled=value;document.getElementById('panel-scan').setAttribute('aria-busy',String(value));}
+async function runScan(kind){
+  if((kind!=='ap'&&kind!=='sta')||elements['scan-ap'].disabled)return;
+  const requestGeneration=++generation;
+  if(activeController)activeController.abort();
+  activeController=new AbortController();busy(true);appendLog('> '+(kind==='ap'?'SCANAP':'SCANSTA'));elements.status.textContent='Scanning '+(kind==='ap'?'access points':'stations')+'…';
+  try{
+    const response=await fetch('/api/scan/'+kind,{method:'POST',cache:'no-store',signal:activeController.signal});
+    const text=await response.text();if(!response.ok)throw new Error(text.trim()||'Request failed.');
+    if(requestGeneration!==generation)return;
+    const rows=parseResponse(text,kind);appendLog(text.trimEnd());setConnection(true);renderResult(kind,rows);elements.status.textContent='Scan complete. '+rows.length+' result'+(rows.length===1?'':'s')+'.';
+  }catch(error){if(requestGeneration===generation&&error.name!=='AbortError'){elements.status.textContent=error.message;appendLog(error.message);if(error instanceof TypeError)setConnection(false);}}
+  finally{if(requestGeneration===generation){busy(false);activeController=null;}}
+}
+async function stopScan(){
+  if(elements.stop.disabled)return;
+  appendLog('> STOP');++generation;if(activeController)activeController.abort();activeController=null;busy(true);elements.stop.disabled=true;elements.status.textContent='Stopping…';
+  try{const response=await fetch('/api/stop',{method:'POST',cache:'no-store'});const text=await response.text();if(!response.ok)throw new Error(text.trim());if(parseResponse(text,'ap').length)throw new Error('Invalid STOP response.');appendLog('DONE — stopped.');setConnection(true);elements.status.textContent='Stopped.';}
+  catch(error){elements.status.textContent=error.message;appendLog(error.message);if(error instanceof TypeError)setConnection(false);}
+  finally{busy(false);elements.stop.disabled=false;}
+}
+elements['scan-ap'].addEventListener('click',()=>runScan('ap'));
+elements['scan-sta'].addEventListener('click',()=>runScan('sta'));
+elements.stop.addEventListener('click',stopScan);
+fetch('/api/status',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json();}).then(status=>{setConnection(true);elements.mode.textContent=status.stub_mode?'Bench mode · STUB_MODE · sample radio results':'Radio mode · UART1 link';}).catch(()=>{setConnection(false);elements.mode.textContent='Host status unavailable. Rejoin GhostNet and reload.';});
+renderResult('ap',[]);elements.empty.textContent='Tap Scan APs to discover the bench networks.';
+window.GhostNet={parseResponse,renderResult,runScan,stopScan,showTab};
+</script>
+</body>
+</html>

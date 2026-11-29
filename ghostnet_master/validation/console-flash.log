@@ -1,0 +1,81 @@
+esptool --chip esp32c3 --port /dev/ttyACM0 --baud 460800 --before default-reset --after hard-reset write-flash --flash_mode dio --flash_freq 80m --flash_size 4MB 0x0 bootloader/bootloader.bin 0x10000 ghostnet_master.bin 0x8000 partition_table/partition-table.bin
+WARNING: Deprecated: Option '--flash_mode' is deprecated. Use '--flash-mode' instead.
+WARNING: Deprecated: Option '--flash_freq' is deprecated. Use '--flash-freq' instead.
+WARNING: Deprecated: Option '--flash_size' is deprecated. Use '--flash-size' instead.
+esptool v5.6.0
+Serial port /dev/ttyACM0:
+Connecting...
+Connected to ESP32-C3 on /dev/ttyACM0:
+Chip type:          ESP32-C3 (QFN32) (revision v0.4)
+Features:           Wi-Fi, BT 5 (LE), Single Core, 160MHz, Embedded Flash 4MB (XMC)
+Crystal frequency:  40MHz
+USB mode:           USB-Serial/JTAG
+MAC:                44:7b:30:85:25:b8
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 460800...
+Changed.
+
+Configuring flash size...
+
+Writing 'bootloader/bootloader.bin' at 0x00000000...
+SHA digest in image updated.
+Flash will be erased from 0x00000000 to 0x00005fff...
+Compressed 20784 bytes to 12672...
+Writing at 0x00005130 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 12.38kB/12.38kB [0s] 
+Wrote 20784 bytes (12672 compressed) at 0x00000000 in 0.2 seconds (952.3 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Writing 'ghostnet_master.bin' at 0x00010000...
+Flash will be erased from 0x00010000 to 0x000ecfff...
+Compressed 904512 bytes to 548872...
+Writing at 0x0001c83a ╸                                3.0% 16.00kB/536.01kB [0s] 
+Writing at 0x00029e52 ━╸                               6.0% 32.00kB/536.01kB [0s] 
+Writing at 0x00030a54 ━━╸                              9.0% 48.00kB/536.01kB [0s] 
+Writing at 0x00035e62 ━━━╸                            11.9% 64.00kB/536.01kB [0s] 
+Writing at 0x000407e8 ━━━━                            14.9% 80.00kB/536.01kB [1s] 
+Writing at 0x00046810 ━━━━━                           17.9% 96.00kB/536.01kB [1s] 
+Writing at 0x0004cdf7 ━━━━━━                          20.9% 112.00kB/536.01kB [1s] 
+Writing at 0x000530fa ━━━━━━━                         23.9% 128.00kB/536.01kB [1s] 
+Writing at 0x00059007 ━━━━━━━━                        26.9% 144.00kB/536.01kB [1s] 
+Writing at 0x0005eb5a ━━━━━━━━╸                       29.9% 160.00kB/536.01kB [1s] 
+Writing at 0x00064783 ━━━━━━━━━╸                      32.8% 176.00kB/536.01kB [1s] 
+Writing at 0x0006af0f ━━━━━━━━━━╸                     35.8% 192.00kB/536.01kB [1s] 
+Writing at 0x00070ae4 ━━━━━━━━━━━╸                    38.8% 208.00kB/536.01kB [1s] 
+Writing at 0x00076cd6 ━━━━━━━━━━━━╸                   41.8% 224.00kB/536.01kB [1s] 
+Writing at 0x0007cd81 ━━━━━━━━━━━━━                   44.8% 240.00kB/536.01kB [2s] 
+Writing at 0x00083360 ━━━━━━━━━━━━━━                  47.8% 256.00kB/536.01kB [2s] 
+Writing at 0x0008933e ━━━━━━━━━━━━━━━                 50.7% 272.00kB/536.01kB [2s] 
+Writing at 0x0008f450 ━━━━━━━━━━━━━━━━                53.7% 288.00kB/536.01kB [2s] 
+Writing at 0x00095115 ━━━━━━━━━━━━━━━━━               56.7% 304.00kB/536.01kB [2s] 
+Writing at 0x0009b522 ━━━━━━━━━━━━━━━━━╸              59.7% 320.00kB/536.01kB [2s] 
+Writing at 0x000a130b ━━━━━━━━━━━━━━━━━━╸             62.7% 336.00kB/536.01kB [2s] 
+Writing at 0x000a7036 ━━━━━━━━━━━━━━━━━━━╸            65.7% 352.00kB/536.01kB [2s] 
+Writing at 0x000ac7db ━━━━━━━━━━━━━━━━━━━━╸           68.7% 368.00kB/536.01kB [2s] 
+Writing at 0x000b21b0 ━━━━━━━━━━━━━━━━━━━━━           71.6% 384.00kB/536.01kB [2s] 
+Writing at 0x000b81ed ━━━━━━━━━━━━━━━━━━━━━━          74.6% 400.00kB/536.01kB [2s] 
+Writing at 0x000bdac4 ━━━━━━━━━━━━━━━━━━━━━━━         77.6% 416.00kB/536.01kB [2s] 
+Writing at 0x000c367a ━━━━━━━━━━━━━━━━━━━━━━━━        80.6% 432.00kB/536.01kB [2s] 
+Writing at 0x000c9548 ━━━━━━━━━━━━━━━━━━━━━━━━━       83.6% 448.00kB/536.01kB [2s] 
+Writing at 0x000d0007 ━━━━━━━━━━━━━━━━━━━━━━━━━╸      86.6% 464.00kB/536.01kB [2s] 
+Writing at 0x000d7923 ━━━━━━━━━━━━━━━━━━━━━━━━━━╸     89.6% 480.00kB/536.01kB [2s] 
+Writing at 0x000ddb75 ━━━━━━━━━━━━━━━━━━━━━━━━━━━╸    92.5% 496.00kB/536.01kB [3s] 
+Writing at 0x000e39ef ━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸   95.5% 512.00kB/536.01kB [3s] 
+Writing at 0x000e9bf0 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸  98.5% 528.00kB/536.01kB [3s] 
+Writing at 0x000ecd40 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 536.01kB/536.01kB [3s] 
+Wrote 904512 bytes (548872 compressed) at 0x00010000 in 3.2 seconds (2240.1 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Writing 'partition_table/partition-table.bin' at 0x00008000...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Compressed 3072 bytes to 103...
+Writing at 0x00008c00 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 103B/103B [0s] 
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.0 seconds (4497.7 kbit/s).
+Verifying written data...
+Hash of data verified.
+
+Hard resetting via RTS pin...

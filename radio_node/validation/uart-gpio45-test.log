@@ -1,0 +1,35 @@
+{
+  "port": "/dev/serial/by-id/usb-Espressif_USB_JTAG_serial_debug_unit_84:C7:BB:FC:64:98-if00",
+  "stage": "uart-gpio45",
+  "uart_boot": "UART1 ready TX=4 RX=5 baud=115200 8N1; internal loopback PASS (ESP_OK)",
+  "scanap_seconds": 2.596,
+  "ap_count": 11,
+  "stop_ap_ms": 20.4,
+  "station_pairs": 1,
+  "scansta_seconds": 6.034,
+  "stop_sta_ms": 20.5,
+  "repeat_stop_ap_ms": [
+    20.7,
+    20.6,
+    20.5
+  ],
+  "repeat_stop_sta_ms": [
+    20.3,
+    20.4,
+    20.6
+  ],
+  "final_ap_count": 8
+}
+Actual SCANAP response:
+AP 0 44:7B:30:85:25:B9 -36 6 GhostNet
+AP 1 C0:3F:0E:DD:28:10 -49 1 dd-wrt
+AP 2 38:88:71:5A:09:96 -72 11 Verizon_7T6HCW
+AP 3 10:05:01:0A:D4:78 -81 6 myhome
+AP 4 26:05:01:0A:D4:78 -82 6 
+AP 5 2A:05:01:0A:D4:78 -87 6 
+AP 6 E8:FC:AF:BF:30:BC -90 11 ngHub_319451N900687
+AP 7 24:4B:FE:C1:27:21 -93 5 Joe Freeway 2G
+DONE
+Actual SCANSTA response:
+STA 9A:EA:83:DA:7E:B7 48:F8:B3:A0:57:74
+DONE

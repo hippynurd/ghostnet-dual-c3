@@ -1,0 +1,5 @@
+master_main.c: -DSTUB_MODE=0
+radio_transport.c: -DSTUB_MODE=0
+protocol.c: -DSTUB_MODE=0
+Generated configuration: GHOSTNET_STUB_MODE=false
+Master UART1: TX=GPIO4 RX=GPIO5

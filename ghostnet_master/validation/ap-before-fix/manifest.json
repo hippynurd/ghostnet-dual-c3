@@ -1,0 +1,112 @@
+{
+  "toolchain": "ESP-IDF v5.3.1 / riscv32-esp-elf GCC 13.2.0",
+  "esptool": "5.6.0",
+  "target": "ESP32-C3 Super Mini",
+  "mac": "44:7b:30:85:25:b8",
+  "port": "/dev/ttyACM0",
+  "stub_mode": true,
+  "protocol_changes": false,
+  "radio_uart": {
+    "controller": 1,
+    "tx_gpio": 4,
+    "rx_gpio": 5,
+    "baud": 115200,
+    "initialized_in_stub_mode": false
+  },
+  "http": {
+    "base_url": "http://192.168.4.1",
+    "status": {
+      "name": "GhostNet",
+      "stub_mode": true,
+      "busy": false,
+      "ap_bssid": "44:7B:30:85:25:B9",
+      "uptime_ms": 94076
+    },
+    "stub_records": {
+      "SCANAP": 4,
+      "SCANSTA": 3
+    },
+    "checks": [
+      "HTTP root 200",
+      "exact SCANAP contract",
+      "exact SCANSTA contract",
+      "idle STOP",
+      "STOP during AP",
+      "STOP during STA",
+      "scan recovery after STOP"
+    ]
+  },
+  "browser": {
+    "url": "http://192.168.4.1/",
+    "viewport": "390x844",
+    "access_points": {
+      "status": "Scan complete. 4 results.",
+      "title": "Access points",
+      "rows": [
+        [
+          "0",
+          "Workshop WiFi",
+          "02:11:22:33:44:50",
+          "-38 dBm",
+          "1"
+        ],
+        [
+          "1",
+          "Bench Guest",
+          "02:11:22:33:44:60",
+          "-61 dBm",
+          "6"
+        ],
+        [
+          "2",
+          "(hidden)",
+          "02:11:22:33:44:70",
+          "-76 dBm",
+          "11"
+        ],
+        [
+          "3",
+          "Lab \\xE2\\x98\\x95",
+          "02:11:22:33:44:80",
+          "-67 dBm",
+          "6"
+        ]
+      ],
+      "overflow": false
+    },
+    "stations": {
+      "status": "Scan complete. 3 results.",
+      "title": "Stations",
+      "rows": [
+        [
+          "02:AA:BB:CC:DD:01",
+          "02:11:22:33:44:50"
+        ],
+        [
+          "02:AA:BB:CC:DD:02",
+          "02:11:22:33:44:60"
+        ],
+        [
+          "02:AA:BB:CC:DD:01",
+          "02:11:22:33:44:60"
+        ]
+      ],
+      "overflow": false
+    },
+    "stop_status": "Stopped."
+  },
+  "sha256": {
+    "main/master_main.c": "dc96723451d339cc9aa32fd6634663a3ab635df10252b10b7b6984bad3cd6fe1",
+    "main/protocol.c": "6a7d61a515a249e3967d14dfff460b2d6e62a10d500a20116d8db32a35e7d1db",
+    "main/protocol.h": "34b3ee46df9811ddedbda4780a8c75dfc8dfcd596c8eefd66ff684a648ec549a",
+    "main/radio_transport.c": "2c87486de4738e5f99b840a48e5deeadaf647b138f9fec927e00acb6abfff836",
+    "main/radio_transport.h": "a2a4177fa8b1416906632a9434861b833c4507d7cfc247a3db80a5fc07c24ada",
+    "main/index.html": "45de33a4b565c21ce47945d24ea9bf295f4114c368cd9abf343d5ca0a088d3b1",
+    "main/Kconfig.projbuild": "d8af928d9d54a7fd1fa2e7c75c11467bee79c6ee2c3b7ef65346caba9c1d0584",
+    "sdkconfig": "0d1b2905facd5eb820e6840bacf045ec06fc83708fa3d213b8b4dc5f0d081154",
+    "sdkconfig.defaults": "a96b9a9615b9480fc8945c896c56e5b41f2399d5645061b2f38aa8b94935b1b2",
+    "build/ghostnet_master.bin": "d5624b5b841b69a213e96145ba01dcd9649350b67c2bf55ea9ed65621280850d",
+    "build/bootloader/bootloader.bin": "1c376e7292ef7178cd205d5c5ebc8380b568a15a9cba7582468e80fd6c828afc",
+    "build/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+  }
+}

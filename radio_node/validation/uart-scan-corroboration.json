@@ -1,0 +1,15 @@
+{
+  "real_scan": true,
+  "radio_ap_count": 11,
+  "independent_matches": [
+    {
+      "bssid": "20:E5:2A:0C:FD:59",
+      "ssid": "JamieNet_2GEXT",
+      "channel": 3,
+      "radio_rssi_dbm": -85,
+      "host_source": "active NetworkManager Wi-Fi connection"
+    }
+  ],
+  "host_interface": "wlp3s0",
+  "host_connection_changed": false
+}
